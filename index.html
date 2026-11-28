@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FerSti Magic — Tazas personalizadas en Bogotá</title>
+<meta name="description" content="Tazas personalizadas en Bogotá D.C. Escoge tu diseño, mira cómo queda en la taza, agrega un nombre o fecha y haz tu pedido por WhatsApp.">
+<meta property="og:title" content="FerSti Magic — Tazas personalizadas">
+<meta property="og:description" content="Diseña · Regala · Sorprende. Escoge tu taza y pídela por WhatsApp.">
+<meta property="og:url" content="https://ferstimagic.github.io/">
+<meta property="og:image" content="https://ferstimagic.github.io/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#D1237A">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Pacifico&family=Great+Vibes&family=Bebas+Neue&family=Lobster&family=Chewy&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#D1237A;--pink-dark:#A51A60;--pink-soft:#FFC2DF;--pink-bg:#FFE4F1;--ink:#17171A;--muted:#4A4A52;--line:#E6E4DC;--bg:#F7F6F2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--pink)}a:hover{color:var(--pink-dark)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px}
+.display{font-family:Fredoka,sans-serif;font-weight:700;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;border:none}
+.btn-pink{background:var(--pink);color:#fff}.btn-pink:hover{background:var(--pink-dark);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{color:#fff;background:#000}
+.btn-line{background:#fff;border:2px solid var(--ink);color:var(--ink)}.btn-line:hover{color:var(--ink);background:#f1f0ec}
+.pill{padding:6px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.round-btn{width:44px;height:44px;border-radius:50%;border:2px solid #D4D2CA;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.x-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* header */
+header .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.brand span{font-family:Fredoka,sans-serif;font-weight:700;font-size:28px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:20px;font-weight:500}
+nav a.plain{color:var(--ink);text-decoration:none}
+/* hero */
+.hero{padding-top:24px;padding-bottom:64px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.hero-text{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{margin:0;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.03em}
+.hero p{margin:0;font-size:19px;color:var(--muted);max-width:520px}
+.hero-art{flex:1 1 380px;min-width:0;height:420px;border-radius:32px;background:var(--ink);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero-art::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--pink);right:-60px;top:-60px}
+.hero-art img{position:relative;width:min(340px,80%);aspect-ratio:1;border-radius:50%;object-fit:cover}
+/* steps */
+.steps{background:var(--ink);color:#fff}
+.steps .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.step{padding:28px;border-radius:24px;background:#26262B;display:flex;flex-direction:column;gap:10px}
+.step b{font-family:Fredoka,sans-serif;font-size:40px;color:var(--pink-soft);line-height:1}
+.step h3{margin:0;font-size:20px}.step p{margin:0;color:#C9C9D1}
+/* sections */
+section.block{padding-top:72px;display:flex;flex-direction:column;gap:28px}
+section.block h2{margin:0;font-size:44px}
+section.block .lead{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card .cover{padding:14px;position:relative}
+.card .cover img{width:100%;aspect-ratio:300/134;object-fit:cover;object-position:top;border-radius:12px;background:#fff}
+.card .count{position:absolute;top:22px;left:22px;padding:4px 12px;border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+.card .body{padding:22px;display:flex;flex-direction:column;gap:12px;flex-grow:1}
+.card h3{margin:0;font-family:Fredoka,sans-serif;font-size:22px}
+.card .body .btn{margin-top:auto;min-height:44px;font-size:16px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.photos figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px}
+.photos figcaption{font-weight:600;font-size:15px}
+.band{margin-top:72px;border-radius:32px;background:var(--pink-soft);padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.band h2{margin:0;font-size:36px}.band p{margin:8px 0 0;font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:72px}
+footer .wrap{padding-top:32px;padding-bottom:110px;color:var(--muted);font-size:15px}
+/* modals */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(23,23,26,.6);overflow-y:auto;padding:24px 12px;display:none}
+.overlay.open{display:block}
+.dialog{max-width:1040px;margin:0 auto;background:var(--bg);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:24px;position:relative}
+.dialog-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.dialog-head h2{margin:0;font-size:36px}
+.designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.design{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.design .pic{padding:8px}
+.design .pic img{width:100%;border-radius:10px;background:#fff}
+.design .row{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.design .row b{font-size:17px}
+.design .row .btn{min-height:44px;padding:0 16px;font-size:15px}
+/* viewer */
+#viewer .dialog{max-width:940px;background:#fff;flex-direction:row;flex-wrap:wrap;gap:28px}
+#viewer .x-btn{position:absolute;top:16px;right:16px;z-index:5}
+.v-left{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.stage{width:360px;max-width:100%;height:390px;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.v-right{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px;padding-top:8px}
+.v-right h2{margin:0;font-size:40px}
+.price{font-family:Fredoka,sans-serif;font-weight:700;font-size:30px;color:var(--pink-dark)}
+.price small{font-family:Inter,sans-serif;font-size:15px;font-weight:500;color:var(--muted)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px}
+.swatch{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 0 0 3px #fff,0 0 0 1px #D4D2CA;cursor:pointer}
+.swatch.on{border-color:var(--ink)}
+.field{min-height:48px;padding:0 16px;border-radius:14px;border:2px solid #D4D2CA;font:inherit;font-size:16px;background:#fff;color:var(--ink);flex:1 1 auto;min-width:0}
+.field:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+.stepper{display:flex;align-items:center;border:2px solid #D4D2CA;border-radius:14px;overflow:hidden;flex-shrink:0}
+.stepper button{width:42px;height:44px;border:none;background:#fff;font-size:20px;font-weight:700;cursor:pointer}
+.stepper span{min-width:34px;text-align:center;font-weight:700}
+.fonts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.font-opt{min-height:56px;padding:4px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;overflow:hidden}
+.font-opt.on{border-color:var(--pink);background:#FFF0F7}
+.font-opt .s{font-size:20px;line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.font-opt .n{font-size:11px;color:var(--muted)}
+.summary{padding:14px 16px;border-radius:16px;background:var(--bg);font-size:14px;white-space:pre-line}
+.mug-text{position:absolute;white-space:nowrap;text-align:center;line-height:1.1;color:var(--ink);cursor:move;touch-action:none;padding:2px 6px;border:1.5px dashed rgba(209,35,122,.35);border-radius:6px;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 10px rgba(255,255,255,.9)}
+.mug-text.drag{border-color:rgba(209,35,122,.85)}
+/* cart */
+#cart .dialog{max-width:640px;background:#fff}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:18px}
+.item img{width:120px;border-radius:10px;border:1px solid var(--line);flex-shrink:0}
+.item .info{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid #D4D2CA;display:inline-block;vertical-align:middle;margin-right:6px}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:12px}
+/* floating */
+.fab{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;flex-direction:column;align-items:center;gap:14px}
+.fab a,.fab button{width:60px;height:60px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(23,23,26,.28);cursor:pointer;position:relative}
+.fab a{background:#25D366}.fab button{background:var(--pink);color:#fff}
+.badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:90;padding:14px 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;box-shadow:0 10px 24px rgba(23,23,26,.3);display:none}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media (max-width:600px){section.block h2{font-size:34px}.band{padding:32px}.dialog{padding:20px}.hero-art{height:340px}.brand span{font-size:24px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt=""><span><span style="color:#17171A">FerSti</span> <span style="color:#D1237A">Magic</span></span></a>
+    <nav>
+      <a class="plain" href="#colecciones">Colecciones</a>
+      <a class="plain" href="#asi-quedan">Así quedan</a>
+      <a class="plain" href="#como-pedir">Cómo pedir</a>
+      <button class="btn btn-line" style="min-height:44px;padding:0 16px;font-size:16px" data-open-cart aria-label="Ver carrito">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="wrap hero">
+    <div class="hero-text">
+      <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="pill" style="background:#FFC2DF">Diseña · Regala · Sorprende</span><span class="pill" style="background:#fff;border:1px solid #E6E4DC">Bogotá D.C.</span></div>
+      <h1 class="display">Tazas con tu diseño favorito, tu nombre o tu fecha.</h1>
+      <p>Escoge un diseño, mira cómo queda en la taza, personalízala y haz tu pedido por WhatsApp.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn btn-pink" href="#colecciones">Ver diseños</a>
+        <a class="btn btn-line wa-link" href="#">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+          Pedir por WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="img/logo.jpg" alt="Logo de FerSti Magic"></div>
+  </section>
+
+  <section id="como-pedir" class="steps">
+    <div class="wrap">
+      <h2 class="display" style="margin:0;font-size:40px">Pedir es así de fácil</h2>
+      <div class="grid3">
+        <div class="step"><b>1</b><h3>Escoge tu diseño</h3><p>Entra a una colección y toca “Ver en taza 360°” en el diseño que más te guste.</p></div>
+        <div class="step"><b>2</b><h3>Personalízala</h3><p>Escoge el color, la cantidad y, si quieres, agrega un nombre o una fecha. Luego agrégala al carrito.</p></div>
+        <div class="step"><b>3</b><h3>Envía tu pedido</h3><p>Desde el carrito nos mandas el pedido por WhatsApp y te confirmamos el pago y la entrega.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="colecciones" class="wrap block">
+    <div><h2 class="display">Colecciones de diseños</h2><p class="lead">Toca una colección para ver todos sus estilos y pedir el que te guste.</p></div>
+    <div class="cards" id="collection-cards"></div>
+  </section>
+
+  <section id="asi-quedan" class="wrap block">
+    <div><h2 class="display">Así quedan</h2><p class="lead">Fotos reales de tazas que ya entregamos.</p></div>
+    <div class="photos">
+      <figure><img src="img/asi-quedan-1.jpg" alt="Taza con interior, borde y oreja en azul" loading="lazy"><figcaption>Interior, borde y oreja en azul</figcaption></figure>
+      <figure><img src="img/asi-quedan-2.jpg" alt="Taza con el diseño alrededor" loading="lazy"><figcaption>El diseño da la vuelta completa</figcaption></figure>
+      <figure><img src="img/asi-quedan-3.jpg" alt="Taza de caras y bocas vista por debajo" loading="lazy"><figcaption>Caras y bocas: la boca va en el fondo</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="band">
+      <div style="flex:1 1 420px"><h2 class="display">¿Necesitas muchas? Para empresas y eventos</h2><p>Cotizamos pedidos por cantidad para regalos corporativos, bodas y cumpleaños.</p></div>
+      <a class="btn btn-dark wa-link" data-msg="Hola FerSti Magic, quiero cotizar un pedido por cantidad." href="#">Pedir cotización</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> FerSti Magic · Bogotá D.C., Colombia</div></footer>
+
+<!-- Galería de una colección -->
+<div class="overlay" id="gallery" role="dialog" aria-modal="true" aria-labelledby="g-title">
+  <div class="dialog">
+    <div class="dialog-head">
+      <div><span style="font-size:14px;font-weight:600;color:#A51A60">Colección</span><h2 class="display" id="g-title"></h2><span style="color:#4A4A52" id="g-sub"></span></div>
+      <button class="x-btn" data-close="gallery" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="designs" id="g-grid"></div>
+  </div>
+</div>
+
+<!-- Vista 360 -->
+<div class="overlay" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title" style="z-index:60">
+  <div class="dialog">
+    <button class="x-btn" data-close="viewer" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="v-left">
+      <div class="stage" id="stage"></div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="round-btn" id="rot-l" aria-label="Girar a la izquierda"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="btn btn-line" id="pause" style="min-height:44px;padding:0 18px;font-size:15px;border-color:#D4D2CA">Pausar</button>
+        <button class="round-btn" id="rot-r" aria-label="Girar a la derecha"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <span style="font-size:14px;color:#4A4A52">Arrastra la taza o usa las flechas para girarla</span>
+    </div>
+    <div class="v-right">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:14px;font-weight:600;color:#A51A60" id="v-col"></span>
+        <h2 class="display" id="v-title"></h2>
+        <span style="color:#4A4A52">Taza de cerámica 11 oz</span>
+        <span class="price"><span id="v-price"></span> <small>c/u</small></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-weight:600">Color de interior, borde y oreja: <span id="v-color"></span></span>
+        <div class="swatches" id="swatches"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <label for="v-text" style="font-weight:600">Nombre o fecha <span style="font-weight:400;color:#4A4A52">(opcional, +<span id="v-extra"></span>)</span></label>
+        <div style="display:flex;gap:8px;align-items:stretch">
+          <input id="v-text" class="field" type="text" maxlength="22" placeholder="Escribe aquí el nombre o la fecha" autocomplete="off">
+          <div class="stepper" aria-label="Tamaño de la letra"><button id="size-down" aria-label="Letra más pequeña">−</button><span id="size-n">26</span><button id="size-up" aria-label="Letra más grande">+</button></div>
+        </div>
+        <div id="text-tools" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <button class="btn" id="dir-btn" style="min-height:44px;padding:0 16px;font-size:14px;border:2px solid #D1237A;background:#FFF0F7;color:#A51A60">Poner vertical</button>
+          <span style="font-size:13px;color:#4A4A52">Arrastra el texto sobre la taza para ubicarlo</span>
+        </div>
+        <span style="font-weight:600;font-size:14px">Estilo de letra</span>
+        <div class="fonts" id="fonts"></div>
+        <span style="font-weight:600;font-size:14px">Color de la letra: <span id="tc-name"></span></span>
+        <div class="swatches" id="tcolors"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-weight:600">Cantidad</span>
+        <div class="stepper" style="border-radius:999px"><button id="qty-down" aria-label="Menos">−</button><span id="qty">1</span><button id="qty-up" aria-label="Más">+</button></div>
+      </div>
+      <div class="summary" id="v-summary"></div>
+      <button class="btn btn-pink" id="add-cart">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
+        Agregar al carrito
+      </button>
+      <a id="v-wa" href="#" style="text-align:center;font-weight:600;color:#A51A60">Pedir solo esta por WhatsApp</a>
+      <button class="btn btn-line" data-close="viewer" style="min-height:48px">Ver otros diseños</button>
+      <p style="margin:0;font-size:13px;color:#4A4A52">La vista es una simulación. El color final puede variar un poco.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div class="overlay" id="cart" role="dialog" aria-modal="true" aria-labelledby="c-title" style="z-index:70">
+  <div class="dialog">
+    <div class="dialog-head"><h2 class="display" id="c-title">Tu carrito</h2>
+      <button class="x-btn" data-close="cart" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p id="c-empty" style="margin:0;color:#4A4A52">Todavía no has agregado tazas. Entra a una colección, escoge un diseño y toca “Agregar al carrito”.</p>
+    <div id="c-items" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div id="c-foot" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+      <div class="total"><span>Total (<span class="cart-count">0</span> <span id="c-word">tazas</span>)</span><span id="c-total" style="color:#A51A60"></span></div>
+      <a class="btn btn-pink" id="c-send" href="#" target="_blank" rel="noopener">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+      <button class="btn btn-line" id="c-photo" style="border-color:#D1237A;color:#A51A60">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+        Enviar pedido con fotos de los diseños
+      </button>
+      <div id="pc-steps" class="hidden" style="padding:14px 16px;border-radius:16px;background:#FFF0F7;border:2px solid #FFC2DF;font-size:15px;line-height:1.6"></div>
+      <a id="pc-open" class="btn btn-pink hidden" href="#" target="_blank" rel="noopener">Abrir chat de WhatsApp</a>
+      <p id="c-photo-help" style="margin:0;font-size:13px;color:#4A4A52;text-align:center">Con fotos: se abre “Compartir”, escoge WhatsApp y nuestro chat. El envío se confirma por WhatsApp.</p>
+    </div>
+    <button class="btn btn-line" id="keep" style="min-height:48px">Seguir viendo diseños</button>
+  </div>
+</div>
+
+<div class="fab">
+  <a class="wa-link" href="#" aria-label="Escríbenos por WhatsApp" target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 8.5c0 3.6 2.9 6.5 6.5 6.5l1-1.6-2-1-1 .8a4.6 4.6 0 0 1-2.2-2.2l.8-1-1-2z" fill="#fff" stroke-width="1"/></svg>
+  </a>
+  <button data-open-cart aria-label="Ver carrito">
+    <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
+    <span class="badge cart-count hidden" id="badge">0</span>
+  </button>
+</div>
+<div class="toast" id="toast" role="status">Agregada al carrito ✓</div>
+
+<script>
+/* ===================== CONFIGURACIÓN =====================
+   Cambia aquí tu número de WhatsApp (con 57 adelante, sin + ni espacios)
+   y los precios. No hace falta tocar nada más. */
+const CONFIG = {
+  whatsapp: '573112768511',
+  precio: 25000,          // precio por taza
+  recargoTexto: 2000,     // valor extra si lleva nombre o fecha
+  marca: 'FerSti Magic'
+};
+/* ========================================================= */
+
+const COLLECTIONS = [
+  { id: 'navidad', key: 'N', start: 16, count: 15, name: 'Navidad', bg: '#FFE4F1' },
+  { id: 'navidad-especial', key: 'Ng', start: 1, count: 6, name: 'Navidad edición especial 20×20', bg: '#FFE4F1' },
+  { id: 'frases', key: 'F', start: 46, count: 15, name: 'Frases', bg: '#FFF3C8' },
+  { id: 'tiernos', key: 'T', start: 1, count: 15, name: 'Tiernos', bg: '#E3F4E8' },
+  { id: 'animalitos', key: 'A', start: 31, count: 15, name: 'Animalitos', bg: '#E3F4E8' },
+  { id: 'caras-y-bocas', key: 'C', start: 1, count: 60, name: 'Caras y bocas', bg: '#DDE6FF' },
+  { id: 'personajes', key: 'M', start: 1, count: 105, name: 'Muñecos y personajes', bg: '#DDE6FF' }
+];
+const COLORS = [
+  ['blanco', 'Blanco', '#EDEDED', '#C9C7C0'], ['negro', 'Negro', '#1C1C1F', '#050506'], ['rojo', 'Rojo', '#D7262E', '#8E1218'],
+  ['vinotinto', 'Vinotinto', '#6E1423', '#3A0810'], ['verde', 'Verde', '#0F6B3E', '#053A20'], ['azul', 'Azul', '#2A9BD8', '#135E8C'],
+  ['amarillo', 'Amarillo', '#F2B705', '#B07F00'], ['rosado', 'Rosado', '#F4A6C2', '#C76D90']
+];
+const TEXT_COLORS = [
+  ['negro', 'Negro', '#17171A'], ['blanco', 'Blanco', '#FFFFFF'], ['rosado', 'Rosado', '#E0368C'], ['rojo', 'Rojo', '#D7262E'],
+  ['azul', 'Azul', '#1F6FD1'], ['verde', 'Verde', '#16894A'], ['morado', 'Morado', '#7B3FC4'], ['dorado', 'Dorado', '#C9A227']
+];
+const FONTS = [
+  ['pacifico', 'Manuscrita', 'Pacifico, cursive'], ['vibes', 'Elegante', "'Great Vibes', cursive"], ['fredoka', 'Redondeada', 'Fredoka, sans-serif'],
+  ['bebas', 'Moderna', "'Bebas Neue', sans-serif"], ['lobster', 'Clásica', 'Lobster, cursive'], ['chewy', 'Divertida', 'Chewy, cursive']
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const money = n => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const wa = msg => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg);
+const codeOf = (c, i) => c.key + String(c.start + i).padStart(2, '0');
+const imgOf = code => 'img/disenos/' + code + '.webp';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+$('#year').textContent = new Date().getFullYear();
+$$('.wa-link').forEach(a => { a.href = wa(a.dataset.msg || 'Hola ' + CONFIG.marca + ', quiero información sobre las tazas personalizadas.'); a.target = '_blank'; a.rel = 'noopener'; });
+$('#v-extra').textContent = money(CONFIG.recargoTexto);
+
+/* ---------- modales ---------- */
+function openM(id) { $('#' + id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeM(id) {
+  $('#' + id).classList.remove('open');
+  if (!$$('.overlay.open').length) document.body.style.overflow = '';
+  if (id === 'viewer') stopSpin();
+  if (id === 'gallery' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+$$('[data-close]').forEach(b => b.addEventListener('click', () => closeM(b.dataset.close)));
+$$('.overlay').forEach(o => o.addEventListener('click', e => { if (e.target === o) closeM(o.id); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const open = $$('.overlay.open').pop(); if (open) closeM(open.id); } });
+
+/* ---------- colecciones ---------- */
+$('#collection-cards').innerHTML = COLLECTIONS.map(c => `
+  <article class="card" id="${c.id}">
+    <div class="cover" style="background:${c.bg}"><img src="${imgOf(codeOf(c, 0))}" alt="Portada de ${esc(c.name)}" loading="lazy"><span class="count">${c.count} diseños</span></div>
+    <div class="body"><h3>${esc(c.name)}</h3><button class="btn btn-dark" data-col="${c.id}">Ver diseños</button></div>
+  </article>`).join('');
+$$('[data-col]').forEach(b => b.addEventListener('click', () => openGallery(b.dataset.col, true)));
+
+let current = null;
+function openGallery(id, setHash) {
+  const c = COLLECTIONS.find(x => x.id === id); if (!c) return;
+  current = c;
+  $('#g-title').textContent = c.name;
+  $('#g-sub').textContent = c.count + ' diseños';
+  $('#g-grid').innerHTML = Array.from({ length: c.count }, (_, i) => {
+    const code = codeOf(c, i);
+    return `<div class="design"><div class="pic" style="background:${c.bg}"><img src="${imgOf(code)}" alt="Diseño ${code}" loading="lazy"></div>
+      <div class="row"><b>${code}</b><button class="btn btn-pink" data-view="${i}">Ver en taza 360°</button></div></div>`;
+  }).join('');
+  $$('[data-view]', $('#g-grid')).forEach(b => b.addEventListener('click', () => openViewer(+b.dataset.view)));
+  if (setHash) history.replaceState(null, '', '#' + c.id);
+  openM('gallery'); $('#gallery').scrollTop = 0;
+}
+function fromHash() { const id = decodeURIComponent(location.hash.slice(1)); if (COLLECTIONS.some(c => c.id === id)) openGallery(id, false); }
+window.addEventListener('hashchange', fromHash);
+
+/* ---------- vista 360 ---------- */
+const R = 94, CELL_H = 196, N = 40, SW = 2 * R / N;
+const st = { sel: 0, angle: 130, color: 'azul', qty: 1, text: '', font: 'pacifico', tcolor: 'negro', size: 26, arc: 0, ty: 175, vertical: false, paused: false };
+let drag = null, tdrag = null, raf = null, lastT = 0, lastCt = 1;
+const stage = $('#stage');
+stage.innerHTML = `
+  <div style="position:absolute;left:70px;top:324px;width:220px;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(23,23,26,.35) 0%,rgba(23,23,26,0) 70%)"></div>
+  <div id="handle" style="position:absolute;top:148px;height:124px;border-style:solid;border-width:17px;box-shadow:2px 6px 10px rgba(0,0,0,.18)"></div>
+  <div id="body" style="position:absolute;left:86px;top:100px;width:188px;height:236px;border-radius:0 0 94px 94px/0 0 16px 16px;overflow:hidden;z-index:2;background:#FBFBF8">
+    ${Array.from({ length: N }, () => '<div class="sl" style="position:absolute;height:196px;background-repeat:no-repeat"></div>').join('')}
+    <div class="mug-text hidden" id="mug-text"></div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.1) 13%,rgba(255,255,255,.38) 28%,rgba(255,255,255,.05) 40%,rgba(0,0,0,0) 62%,rgba(0,0,0,.12) 84%,rgba(0,0,0,.38) 100%)"></div>
+  </div>
+  <div id="rim" style="position:absolute;left:86px;top:84px;width:188px;height:32px;border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 rgba(0,0,0,.12)">
+    <div id="inside" style="width:178px;height:25px;border-radius:50%;box-shadow:inset 0 7px 9px rgba(0,0,0,.35)"></div>
+  </div>`;
+const slices = $$('.sl', stage), handle = $('#handle'), mugText = $('#mug-text');
+
+$('#swatches').innerHTML = COLORS.map(c => `<button class="swatch" data-c="${c[0]}" aria-label="${c[1]}" style="background:${c[2]}"></button>`).join('');
+$$('[data-c]').forEach(b => b.addEventListener('click', () => { st.color = b.dataset.c; refresh(); }));
+$('#fonts').innerHTML = FONTS.map(f => `<button class="font-opt" data-f="${f[0]}" aria-label="Letra ${f[1]}"><span class="s" style="font-family:${f[2]}">Tu nombre</span><span class="n">${f[1]}</span></button>`).join('');
+$$('.font-opt').forEach(b => b.addEventListener('click', () => { st.font = b.dataset.f; refresh(); }));
+$('#tcolors').innerHTML = TEXT_COLORS.map(c => `<button class="swatch" data-tc="${c[0]}" aria-label="Letra ${c[1]}" style="background:${c[2]}"></button>`).join('');
+$$('[data-tc]').forEach(b => b.addEventListener('click', () => { st.tcolor = b.dataset.tc; refresh(); }));
+const tcol = () => TEXT_COLORS.find(c => c[0] === st.tcolor) || TEXT_COLORS[0];
+const glow = hex => hex === '#FFFFFF' ? '0 0 3px #17171A,0 0 6px #17171A,0 0 10px rgba(23,23,26,.8)' : '0 0 3px #fff,0 0 6px #fff,0 0 10px rgba(255,255,255,.9)';
+
+const col = () => COLORS.find(c => c[0] === st.color) || COLORS[5];
+const fnt = () => FONTS.find(f => f[0] === st.font) || FONTS[0];
+const txt = () => st.text.trim();
+const unit = () => CONFIG.precio + (txt() ? CONFIG.recargoTexto : 0);
+function placeWords() {
+  const h = st.arc < -45 ? 'izquierda' : st.arc > 45 ? 'derecha' : 'centro';
+  const v = st.ty < 95 ? 'arriba' : st.ty < 150 ? 'medio' : 'abajo';
+  return 'tamaño ' + st.size + ' · ' + (st.vertical ? 'vertical' : 'horizontal') + ' · ' + v + ' ' + h;
+}
+
+function drawMug() {
+  const c = current, code = codeOf(c, st.sel), a = st.angle * Math.PI / 180, sn = Math.sin(a), cs = Math.cos(a);
+  const W = Math.round(CELL_H * 2.24), C = 2 * Math.PI * R, gap = C - W;
+  const url = 'url(' + imgOf(code) + ')';
+  for (let k = 0; k < N; k++) {
+    const x1 = -R + k * SW, x2 = x1 + SW;
+    const t1 = Math.asin(Math.max(-1, Math.min(1, x1 / R))), t2 = Math.asin(Math.max(-1, Math.min(1, x2 / R))), tm = (t1 + t2) / 2;
+    const a1 = R * ((((t1 - a) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)), sc = SW / (R * (t2 - t1));
+    const s = slices[k].style;
+    s.left = (x1 + R) + 'px'; s.width = (SW + 0.7) + 'px'; s.top = (16 * Math.cos(tm) + 8) + 'px';
+    s.backgroundImage = url; s.backgroundSize = (W * sc) + 'px ' + CELL_H + 'px'; s.backgroundPosition = (-(a1 - gap / 2) * sc) + 'px 0';
+  }
+  const w = Math.max(20, 10 + 58 * Math.abs(sn)), ax = 180 + R * sn, hc = st.color === 'blanco' ? '#F7F6F2' : col()[2];
+  const hs = handle.style; hs.borderColor = hc; hs.width = Math.round(w) + 'px'; hs.zIndex = cs >= 0 ? 4 : 1; hs.filter = 'brightness(' + (0.8 + 0.25 * Math.max(0, cs)) + ')';
+  if (sn >= 0) { hs.left = Math.round(ax - 10) + 'px'; hs.borderLeftWidth = '0'; hs.borderRightWidth = '17px'; hs.borderRadius = '0 62px 62px 0'; }
+  else { hs.left = Math.round(ax + 10 - w) + 'px'; hs.borderLeftWidth = '17px'; hs.borderRightWidth = '0'; hs.borderRadius = '62px 0 0 62px'; }
+  // text
+  const t = txt();
+  mugText.classList.toggle('hidden', !t);
+  if (t) {
+    const th = a + (gap / 2 + W / 2 + st.arc) / R, ct = Math.cos(th); lastCt = ct;
+    const ms = mugText.style;
+    ms.left = (R + R * Math.sin(th)) + 'px'; ms.top = st.ty + 'px'; ms.opacity = ct > 0.08 ? 1 : 0;
+    ms.transform = 'translate(-50%,-50%) scaleX(' + Math.max(0.02, ct).toFixed(3) + ') rotate(' + (st.vertical ? -90 : 0) + 'deg)';
+  }
+}
+
+function refresh() {
+  const c = current, code = codeOf(c, st.sel), cl = col(), white = cl[0] === 'blanco', f = fnt(), t = txt();
+  $('#v-col').textContent = c.name; $('#v-title').textContent = 'Diseño ' + code;
+  $('#v-price').textContent = money(unit()); $('#v-color').textContent = cl[1];
+  $$('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === cl[0]));
+  const tc = tcol(); $$('[data-tc]').forEach(b => b.classList.toggle('on', b.dataset.tc === tc[0])); $('#tc-name').textContent = tc[1];
+  mugText.style.color = tc[2]; mugText.style.textShadow = glow(tc[2]);
+  $$('.font-opt').forEach(b => { b.classList.toggle('on', b.dataset.f === f[0]); const sp = $('.s', b); sp.textContent = t || 'Tu nombre'; sp.style.color = tcol()[2]; sp.style.textShadow = tcol()[2] === '#FFFFFF' ? glow('#FFFFFF') : 'none'; });
+  $('#rim').style.background = white ? '#F2F1EC' : cl[2];
+  $('#inside').style.background = 'radial-gradient(ellipse at 50% 85%,' + (white ? '#F4F3EF' : cl[2]) + ' 0%,' + (white ? '#C9C7C0' : cl[3]) + ' 100%)';
+  mugText.textContent = t; mugText.style.fontFamily = f[2]; mugText.style.fontSize = st.size + 'px';
+  $('#text-tools').classList.toggle('hidden', !t);
+  $('#dir-btn').textContent = st.vertical ? 'Poner horizontal' : 'Poner vertical';
+  $('#size-n').textContent = st.size; $('#qty').textContent = st.qty;
+  $('#pause').textContent = st.paused ? 'Girar' : 'Pausar';
+  const summary = 'Diseño: ' + code + ' (' + c.name + ')\nColor de interior, borde y oreja: ' + cl[1] +
+    (t ? '\nTexto: “' + t + '” – letra ' + f[1] + ', color ' + tcol()[1] + ' (' + placeWords() + ') +' + money(CONFIG.recargoTexto) : '') +
+    '\nCantidad: ' + st.qty + ' × ' + money(unit()) + ' = ' + money(st.qty * unit());
+  $('#v-summary').textContent = summary;
+  $('#v-wa').href = wa('Hola ' + CONFIG.marca + ', quiero hacer este pedido:\n' + summary);
+  $('#v-wa').target = '_blank';
+  drawMug();
+}
+
+function loop(t) {
+  raf = requestAnimationFrame(loop);
+  const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0; lastT = t;
+  if (!drag && !tdrag && !st.paused) { st.angle = (st.angle + dt * 50) % 360; drawMug(); }
+}
+function startSpin() { if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); } }
+function stopSpin() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+function openViewer(i) {
+  Object.assign(st, { sel: i, angle: 130, qty: 1, paused: false });
+  refresh(); openM('viewer'); $('#viewer').scrollTop = 0; startSpin();
+}
+const rot = d => { st.angle = ((st.angle + d) % 360 + 360) % 360; st.paused = true; refresh(); };
+$('#rot-l').onclick = () => rot(-45); $('#rot-r').onclick = () => rot(45);
+$('#pause').onclick = () => { st.paused = !st.paused; refresh(); };
+$('#qty-up').onclick = () => { st.qty = Math.min(99, st.qty + 1); refresh(); };
+$('#qty-down').onclick = () => { st.qty = Math.max(1, st.qty - 1); refresh(); };
+$('#size-up').onclick = () => { st.size = Math.min(60, st.size + 2); refresh(); };
+$('#size-down').onclick = () => { st.size = Math.max(12, st.size - 2); refresh(); };
+$('#dir-btn').onclick = () => { st.vertical = !st.vertical; refresh(); };
+$('#v-text').addEventListener('input', e => { st.text = e.target.value.slice(0, 22); refresh(); });
+
+stage.addEventListener('pointerdown', e => {
+  if (e.target === mugText) {
+    tdrag = { x: e.clientX, y: e.clientY, arc: st.arc, ty: st.ty }; st.paused = true; mugText.classList.add('drag');
+  } else { drag = { x: e.clientX, a: st.angle }; }
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (tdrag) {
+    const k = 1 / Math.max(0.35, lastCt || 1);
+    st.arc = Math.max(-200, Math.min(200, tdrag.arc + (e.clientX - tdrag.x) * k));
+    st.ty = Math.max(28, Math.min(222, tdrag.ty + (e.clientY - tdrag.y)));
+    refresh();
+  } else if (drag) { st.angle = ((drag.a + (e.clientX - drag.x) * 0.8) % 360 + 360) % 360; drawMug(); }
+});
+const endDrag = () => { drag = null; if (tdrag) { tdrag = null; mugText.classList.remove('drag'); refresh(); } };
+stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+
+/* ---------- carrito ---------- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('fersti_carrito') || '[]'); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
+const save = () => { try { localStorage.setItem('fersti_carrito', JSON.stringify(cart)); } catch (e) {} };
+const lineUnit = it => CONFIG.precio + (it.text ? CONFIG.recargoTexto : 0);
+
+$('#add-cart').addEventListener('click', () => {
+  const c = current, cl = col(), f = fnt(), t = txt();
+  const item = { code: codeOf(c, st.sel), collection: c.name, colorId: cl[0], colorName: cl[1], hex: cl[2], qty: st.qty,
+    text: t, fontId: f[0], fontName: f[1], fontCss: f[2], place: t ? placeWords() : '',
+    arc: st.arc, ty: st.ty, size: st.size, vertical: st.vertical, tcolorId: tcol()[0], tcolorName: tcol()[1], tcolorHex: tcol()[2] };
+  const same = cart.find(x => x.code === item.code && x.colorId === item.colorId && x.text === item.text && (!item.text || (x.fontId === item.fontId && x.place === item.place && x.tcolorId === item.tcolorId)));
+  if (same) same.qty = Math.min(99, same.qty + item.qty); else cart.push(item);
+  save(); renderCart(); closeM('viewer');
+  const tt = $('#toast'); tt.classList.add('show'); clearTimeout(tt._t); tt._t = setTimeout(() => tt.classList.remove('show'), 2200);
+});
+
+function renderCart() {
+  const count = cart.reduce((n, c) => n + c.qty, 0), total = cart.reduce((n, c) => n + c.qty * lineUnit(c), 0);
+  $$('.cart-count').forEach(el => el.textContent = count);
+  $('#c-word').textContent = count === 1 ? 'taza' : 'tazas';
+  $('#badge').classList.toggle('hidden', !count);
+  $('#c-empty').classList.toggle('hidden', cart.length > 0);
+  $('#c-foot').classList.toggle('hidden', !cart.length);
+  $('#c-total').textContent = money(total);
+  $('#c-items').innerHTML = cart.map((it, i) => `
+    <div class="item">
+      <img src="${imgOf(it.code)}" alt="Diseño ${esc(it.code)}">
+      <div class="info">
+        <b style="font-size:18px">${esc(it.code)}</b>
+        <span style="font-size:14px;color:#4A4A52">${esc(it.collection)}</span>
+        <span style="font-size:14px"><span class="dot" style="background:${it.hex}"></span>${esc(it.colorName)}</span>
+        ${it.text ? `<span style="font-size:14px">Texto: <span style="font-family:${it.fontCss};font-size:18px;color:${it.tcolorHex || '#17171A'};text-shadow:${glow(it.tcolorHex || '#17171A')}">${esc(it.text)}</span> <span style="color:#4A4A52">(${esc(it.fontName)} · ${esc(it.tcolorName || 'Negro')} · ${esc(it.place)})</span></span>` : ''}
+        <b style="color:#A51A60">${it.qty} × ${money(lineUnit(it))} = ${money(it.qty * lineUnit(it))}</b>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="stepper" style="border-radius:999px"><button data-dn="${i}" aria-label="Menos">−</button><span>${it.qty}</span><button data-up="${i}" aria-label="Más">+</button></div>
+        <button class="round-btn" data-rm="${i}" aria-label="Quitar ${esc(it.code)}" style="border:none;background:#F7F6F2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+    </div>`).join('');
+  $$('[data-up]').forEach(b => b.onclick = () => { const it = cart[+b.dataset.up]; it.qty = Math.min(99, it.qty + 1); save(); renderCart(); });
+  $$('[data-dn]').forEach(b => b.onclick = () => { const it = cart[+b.dataset.dn]; it.qty = Math.max(1, it.qty - 1); save(); renderCart(); });
+  $$('[data-rm]').forEach(b => b.onclick = () => { cart.splice(+b.dataset.rm, 1); save(); renderCart(); });
+  const lines = cart.map((c, k) => (k + 1) + '. ' + c.code + ' (' + c.collection + ') – color ' + c.colorName +
+    (c.text ? ' – texto “' + c.text + '” (letra ' + c.fontName + ', color ' + (c.tcolorName || 'Negro') + '; ' + c.place + ')' : '') +
+    ' – ' + c.qty + ' × ' + money(lineUnit(c)) + ' = ' + money(c.qty * lineUnit(c)));
+  $('#c-send').href = $('#pc-open').href = wa('Hola ' + CONFIG.marca + ', quiero hacer este pedido:\n' + lines.join('\n') + '\nTotal: ' + count + (count === 1 ? ' taza' : ' tazas') + ' – ' + money(total) + '\n(El envío lo confirmamos por aquí)');
+}
+
+/* ---------- imagen del pedido (diseño con el texto puesto) ---------- */
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function orderText() {
+  const count = cart.reduce((n, c) => n + c.qty, 0), total = cart.reduce((n, c) => n + c.qty * lineUnit(c), 0);
+  const lines = cart.map((c, k) => (k + 1) + '. ' + c.code + ' (' + c.collection + ') – color ' + c.colorName +
+    (c.text ? ' – texto “' + c.text + '” (letra ' + c.fontName + ', color ' + (c.tcolorName || 'Negro') + '; ' + c.place + ')' : '') +
+    ' – ' + c.qty + ' × ' + money(lineUnit(c)) + ' = ' + money(c.qty * lineUnit(c)));
+  return 'Hola ' + CONFIG.marca + ', quiero hacer este pedido:\n' + lines.join('\n') + '\nTotal: ' + count + (count === 1 ? ' taza' : ' tazas') + ' – ' + money(total) + '\n(El envío lo confirmamos por aquí)';
+}
+async function buildOrderImage(type) {
+  const Wd = 1080, DW = 620, DH = Math.round(DW * 196 / 439), pad = 40, rowH = DH + 70;
+  const H = 220 + cart.length * rowH + 150;
+  const cv = document.createElement('canvas'); cv.width = Wd; cv.height = H; const x = cv.getContext('2d');
+  await Promise.all(FONTS.map(f => document.fonts.load('40px ' + f[2]).catch(() => {})));
+  await document.fonts.load('700 40px Fredoka').catch(() => {});
+  x.fillStyle = '#FFF4F9'; x.fillRect(0, 0, Wd, H);
+  x.fillStyle = '#D1237A'; x.fillRect(0, 0, Wd, 170);
+  try { const lg = await loadImg('img/logo.jpg'); x.save(); x.beginPath(); x.arc(105, 85, 65, 0, Math.PI * 2); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.clip(); x.drawImage(lg, 40, 20, 130, 130); x.restore(); } catch (e) {}
+  x.fillStyle = '#fff'; x.font = '700 50px Fredoka, sans-serif'; x.fillText('Pedido ' + CONFIG.marca, 195, 80);
+  x.font = '500 28px Inter, sans-serif'; x.fillText(new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }), 197, 125);
+  let y = 210;
+  for (let i = 0; i < cart.length; i++) {
+    const it = cart[i];
+    x.fillStyle = '#fff'; x.strokeStyle = '#E6E4DC'; x.lineWidth = 2;
+    x.beginPath(); x.roundRect(pad - 10, y - 10, Wd - 2 * pad + 20, rowH - 20, 24); x.fill(); x.stroke();
+    // diseño extendido
+    x.save(); x.beginPath(); x.rect(pad, y, DW, DH); x.clip();
+    x.fillStyle = '#fff'; x.fillRect(pad, y, DW, DH);
+    try { const im = await loadImg(imgOf(it.code)); x.drawImage(im, pad, y, DW, DH); } catch (e) {}
+    if (it.text) {
+      const k = DW / 439;
+      const tx = pad + DW / 2 + (it.arc || 0) * k, ty = y + ((it.ty ?? 175) - 16) / 196 * DH;
+      const f = FONTS.find(q => q[0] === it.fontId) || FONTS[0];
+      x.translate(tx, ty); if (it.vertical) x.rotate(-Math.PI / 2);
+      x.font = Math.round((it.size || 26) * k) + 'px ' + f[2]; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const th_ = it.tcolorHex || '#17171A'; x.lineJoin = 'round'; x.strokeStyle = th_ === '#FFFFFF' ? '#17171A' : '#fff'; x.lineWidth = 8 * k; x.strokeText(it.text, 0, 0);
+      x.fillStyle = th_; x.fillText(it.text, 0, 0);
+    }
+    x.restore();
+    x.strokeStyle = '#D4D2CA'; x.lineWidth = 2; x.strokeRect(pad, y, DW, DH);
+    x.fillStyle = '#4A4A52'; x.font = '500 20px Inter, sans-serif'; x.textAlign = 'left';
+    x.fillText('Diseño extendido (así se imprime alrededor de la taza)', pad, y + DH + 30);
+    // datos
+    const cx0 = pad + DW + 30; let ly = y + 40;
+    x.fillStyle = '#17171A'; x.font = '700 40px Fredoka, sans-serif'; x.fillText((i + 1) + '. ' + it.code, cx0, ly); ly += 36;
+    x.font = '500 22px Inter, sans-serif'; x.fillStyle = '#4A4A52'; x.fillText(it.collection.slice(0, 26), cx0, ly); ly += 40;
+    x.beginPath(); x.arc(cx0 + 14, ly - 8, 14, 0, Math.PI * 2); x.fillStyle = it.hex; x.fill(); x.strokeStyle = '#17171A'; x.lineWidth = 2; x.stroke();
+    x.fillStyle = '#17171A'; x.font = '600 24px Inter, sans-serif'; x.fillText('Color ' + it.colorName, cx0 + 38, ly); ly += 38;
+    if (it.text) { x.font = '500 21px Inter, sans-serif'; x.fillText('Letra ' + it.fontName + ' · tamaño ' + (it.size || 26), cx0, ly); ly += 30; x.fillText('Letra color ' + (it.tcolorName || 'Negro') + ' · ' + (it.vertical ? 'vertical' : 'horizontal'), cx0, ly); ly += 34; }
+    x.fillStyle = '#A51A60'; x.font = '700 28px Fredoka, sans-serif'; x.fillText(it.qty + ' × ' + money(lineUnit(it)) + ' = ' + money(it.qty * lineUnit(it)), cx0, ly);
+    y += rowH;
+  }
+  const count = cart.reduce((n, c) => n + c.qty, 0), total = cart.reduce((n, c) => n + c.qty * lineUnit(c), 0);
+  x.fillStyle = '#17171A'; x.beginPath(); x.roundRect(pad - 10, y + 10, Wd - 2 * pad + 20, 100, 24); x.fill();
+  x.fillStyle = '#fff'; x.font = '700 40px Fredoka, sans-serif'; x.textAlign = 'left'; x.fillText('Total (' + count + (count === 1 ? ' taza' : ' tazas') + ')', pad + 20, y + 74);
+  x.textAlign = 'right'; x.fillStyle = '#FFC2DF'; x.fillText(money(total), Wd - pad - 10, y + 74);
+  window.__lastOrderCanvas = cv;
+  return new Promise((ok, no) => { try { cv.toBlob(ok, type || 'image/jpeg', 0.9); } catch (e) { no(e); } });
+}
+window.buildOrderImage = buildOrderImage;
+$('#c-photo').addEventListener('click', async () => {
+  const btn = $('#c-photo'); btn.disabled = true; const old = btn.innerHTML; btn.textContent = 'Preparando imagen…';
+  try {
+    let blob;
+    try { blob = await buildOrderImage(); }
+    catch (e) {
+      const box = $('#pc-steps'); box.innerHTML = '';
+      const cv = window.__lastOrderCanvas;
+      if (cv) { cv.style.cssText = 'width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC'; box.append(Object.assign(document.createElement('b'), { textContent: 'Así va la imagen de tu pedido:' }), cv); }
+      box.insertAdjacentHTML('beforeend', '<span style="font-size:14px">Estás abriendo el catálogo desde una carpeta del computador, y así el navegador no deja guardar ni copiar la imagen. <b>Cuando el catálogo esté publicado sí se puede.</b> Por ahora, toma una captura con <b>Windows + Shift + S</b> y pégala en el chat.</span>');
+      box.classList.remove('hidden'); $('#pc-open').classList.remove('hidden');
+      return;
+    }
+    const file = new File([blob], 'pedido-fersti-magic.jpg', { type: 'image/jpeg' });
+    const text = orderText();
+    const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    if (isPhone && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text }); } catch (e) {}
+    } else {
+      // computador: mostrar la imagen, intentar copiarla y ofrecer descarga
+      let copied = false;
+      try { const png = await buildOrderImage('image/png'); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); copied = true; } catch (e) {}
+      const url = URL.createObjectURL(blob);
+      const box = $('#pc-steps');
+      box.innerHTML = '<b>Así va la imagen de tu pedido:</b>' +
+        '<img src="' + url + '" alt="Imagen del pedido" style="width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC" draggable="true">' +
+        '<a href="' + url + '" download="pedido-fersti-magic.jpg" class="btn btn-line" style="min-height:44px;font-size:15px;width:100%;margin-bottom:10px">Descargar imagen</a>' +
+        (copied ? '<b>✓ Ya quedó copiada.</b> Abre el chat y pégala con <b>Ctrl + V</b>.' : 'Descárgala, abre el chat y adjúntala con el clip 📎.') +
+        '<br><span style="font-size:13px;color:#4A4A52">También puedes arrastrar la imagen directo al chat de WhatsApp Web.</span>';
+      box.classList.remove('hidden');
+      $('#pc-open').classList.remove('hidden');
+    }
+  } finally { btn.disabled = false; btn.innerHTML = old; }
+});
+
+$$('[data-open-cart]').forEach(b => b.addEventListener('click', () => { $('#pc-steps').classList.add('hidden'); $('#pc-open').classList.add('hidden'); openM('cart'); }));
+$('#keep').onclick = () => { closeM('cart'); closeM('gallery'); $('#colecciones').scrollIntoView({ behavior: 'smooth' }); };
+
+renderCart();
+fromHash();
+</script>
+</body>
+</html>

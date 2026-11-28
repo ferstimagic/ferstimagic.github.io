@@ -1,0 +1,28 @@
+FERSTI MAGIC - CATÁLOGO PARA GITHUB PAGES
+==========================================
+
+1) ANTES DE SUBIR: pon tu número de WhatsApp
+   - Abre index.html con el Bloc de notas.
+   - Ya tiene puesto el número 311 276 8511. Para cambiarlo busca:   whatsapp: '573112768511',
+   - Cambia 573000000000 por tu número con 57 adelante, sin + ni espacios.
+     Ejemplo: 573101234567
+   - Ahí mismo están el precio (25000) y el valor del texto (2000).
+   - Guarda.
+
+2) SUBIR A GITHUB
+   - Entra al repositorio de tu organización (ej: ferstimagic.github.io).
+   - Toca "Add file" > "Upload files".
+   - Arrastra TODO lo que hay dentro de esta carpeta (index.html, la carpeta img, .nojekyll).
+   - Toca "Commit changes".
+
+3) ACTIVAR LA PÁGINA
+   - Settings > Pages > Source: "Deploy from a branch" > rama "main" > carpeta "/ (root)" > Save.
+   - En 1 o 2 minutos queda en: https://NOMBRE-DE-TU-ORGANIZACION.github.io
+
+LINKS DIRECTOS A CADA COLECCIÓN (para mandar por WhatsApp o Instagram):
+   .../#navidad   .../#navidad-especial   .../#frases   .../#tiernos
+   .../#animalitos   .../#caras-y-bocas   .../#personajes
+
+PARA AGREGAR DISEÑOS NUEVOS:
+   - Guarda la imagen en img/disenos/ con su código (ej: M106.webp).
+   - En index.html, en la lista COLLECTIONS, súmale 1 al "count" de esa colección.
