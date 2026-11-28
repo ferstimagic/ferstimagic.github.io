@@ -266,7 +266,12 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
   <div class="dialog">
     <div class="dialog-head">
       <div><span style="font-size:14px;font-weight:600;color:#A51A60">Colección</span><h2 class="display" id="g-title"></h2><span style="color:#4A4A52" id="g-sub"></span></div>
-      <button class="x-btn" data-close="gallery" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div style="display:flex;align-items:center;gap:8px">
+      <button class="btn btn-pink" data-open-cart style="min-height:44px;padding:0 16px;font-size:15px" aria-label="Ver carrito">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="x-btn" data-close="gallery" aria-label="Cerrar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17171A" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     </div>
     <div class="designs" id="g-grid"></div>
   </div>
@@ -299,8 +304,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
       <div style="display:flex;flex-direction:column;gap:10px">
         <label for="v-text" style="font-weight:600">Nombre o fecha <span style="font-weight:400;color:#4A4A52">(opcional, +<span id="v-extra"></span>)</span></label>
         <div style="display:flex;gap:8px;align-items:stretch">
-          <input id="v-text" class="field" type="text" maxlength="22" placeholder="Escribe aquí el nombre o la fecha" autocomplete="off">
-          <div class="stepper" aria-label="Tamaño de la letra"><button id="size-down" aria-label="Letra más pequeña">−</button><span id="size-n">26</span><button id="size-up" aria-label="Letra más grande">+</button></div>
+          <input id="v-text" class="field" type="text" maxlength="22" placeholder="Nombre o fecha" autocomplete="off">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0"><div class="stepper" aria-label="Tamaño de la letra"><button id="size-down" aria-label="Letra más pequeña">−</button><span id="size-n">26</span><button id="size-up" aria-label="Letra más grande">+</button></div><span style="font-size:11px;color:#4A4A52">Tamaño letra</span></div>
         </div>
         <div id="text-tools" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <button class="btn" id="dir-btn" style="min-height:44px;padding:0 16px;font-size:14px;border:2px solid #D1237A;background:#FFF0F7;color:#A51A60">Poner vertical</button>
@@ -319,6 +324,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
       <button class="btn btn-pink" id="add-cart">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
         Agregar al carrito
+      </button>
+      <button class="btn btn-dark" data-open-cart style="min-height:48px">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.7a1.5 1.5 0 0 0 1.5-1.2L21 8H6.2"/></svg>
+        Ver carrito (<span class="cart-count">0</span>)
       </button>
       <a id="v-wa" href="#" style="text-align:center;font-weight:600;color:#A51A60">Pedir solo esta por WhatsApp</a>
       <button class="btn btn-line" data-close="viewer" style="min-height:48px">Ver otros diseños</button>
@@ -346,8 +355,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
         Enviar pedido con fotos de los diseños
       </button>
       <div id="pc-steps" class="hidden" style="padding:14px 16px;border-radius:16px;background:#FFF0F7;border:2px solid #FFC2DF;font-size:15px;line-height:1.6"></div>
-      <a id="pc-open" class="btn btn-pink hidden" href="#" target="_blank" rel="noopener">Abrir chat de WhatsApp</a>
-      <p id="c-photo-help" style="margin:0;font-size:13px;color:#4A4A52;text-align:center">Con fotos: se abre “Compartir”, escoge WhatsApp y nuestro chat. El envío se confirma por WhatsApp.</p>
+      <a id="pc-open" class="btn hidden" href="#" target="_blank" rel="noopener" style="background:#25D366;color:#fff">Abrir chat de FerSti Magic</a>
+      <p id="c-photo-help" style="margin:0;font-size:13px;color:#4A4A52;text-align:center">Con fotos: guardas la imagen de tu pedido y nos la mandas a nuestro chat. El envío se confirma por WhatsApp.</p>
     </div>
     <button class="btn btn-line" id="keep" style="min-height:48px">Seguir viendo diseños</button>
   </div>
@@ -362,7 +371,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
     <span class="badge cart-count hidden" id="badge">0</span>
   </button>
 </div>
-<div class="toast" id="toast" role="status">Agregada al carrito ✓</div>
+<div class="toast" id="toast" role="status">Agregada al carrito ✓ · Toca el carrito para enviar tu pedido</div>
 
 <script>
 /* ===================== CONFIGURACIÓN =====================
@@ -698,25 +707,24 @@ $('#c-photo').addEventListener('click', async () => {
       box.classList.remove('hidden'); $('#pc-open').classList.remove('hidden');
       return;
     }
-    const file = new File([blob], 'pedido-fersti-magic.jpg', { type: 'image/jpeg' });
-    const text = orderText();
     const isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
-    if (isPhone && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text }); } catch (e) {}
-    } else {
-      // computador: mostrar la imagen, intentar copiarla y ofrecer descarga
-      let copied = false;
-      try { const png = await buildOrderImage('image/png'); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); copied = true; } catch (e) {}
-      const url = URL.createObjectURL(blob);
-      const box = $('#pc-steps');
-      box.innerHTML = '<b>Así va la imagen de tu pedido:</b>' +
-        '<img src="' + url + '" alt="Imagen del pedido" style="width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC" draggable="true">' +
-        '<a href="' + url + '" download="pedido-fersti-magic.jpg" class="btn btn-line" style="min-height:44px;font-size:15px;width:100%;margin-bottom:10px">Descargar imagen</a>' +
-        (copied ? '<b>✓ Ya quedó copiada.</b> Abre el chat y pégala con <b>Ctrl + V</b>.' : 'Descárgala, abre el chat y adjúntala con el clip 📎.') +
-        '<br><span style="font-size:13px;color:#4A4A52">También puedes arrastrar la imagen directo al chat de WhatsApp Web.</span>';
-      box.classList.remove('hidden');
-      $('#pc-open').classList.remove('hidden');
-    }
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    let copied = false;
+    if (!isPhone) { try { const png = await buildOrderImage('image/png'); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); copied = true; } catch (e) {} }
+    const url = URL.createObjectURL(blob);
+    const box = $('#pc-steps');
+    const saveTxt = isIOS ? 'Guardar imagen (luego “Guardar en Fotos”)' : 'Guardar imagen';
+    const steps = isPhone
+      ? '<b>1.</b> Toca <b>Guardar imagen</b>.<br><b>2.</b> Toca <b>Abrir chat de FerSti Magic</b>: se abre nuestro WhatsApp con tu pedido escrito.<br><b>3.</b> En el chat toca el clip 📎 → <b>Galería</b> y envía la imagen (es la más reciente).'
+      : (copied ? '<b>✓ La imagen ya quedó copiada.</b><br>Toca <b>Abrir chat de FerSti Magic</b> y en el chat pega la imagen con <b>Ctrl + V</b>.'
+                : 'Toca <b>Guardar imagen</b>, luego <b>Abrir chat de FerSti Magic</b> y adjunta la imagen con el clip 📎.');
+    box.innerHTML = '<b>Así va la imagen de tu pedido:</b>' +
+      '<img src="' + url + '" alt="Imagen del pedido" style="width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC" draggable="true">' +
+      '<a href="' + url + '" download="pedido-fersti-magic.jpg" class="btn btn-line" style="min-height:48px;font-size:15px;width:100%;margin-bottom:12px">⬇ ' + saveTxt + '</a>' +
+      '<div style="font-size:14px;line-height:1.6">' + steps + '</div>';
+    box.classList.remove('hidden');
+    $('#pc-open').classList.remove('hidden');
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } finally { btn.disabled = false; btn.innerHTML = old; }
 });
 
