@@ -760,12 +760,27 @@ const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload
 let lastOrderId = '', lastLinks = { imagen: '', fotos: [] };
 function orderText(id) {
   const T = cartTotals(), name = ($('#c-name').value || '').trim(), phone = ($('#c-phone').value || '').trim();
-  return 'Hola ' + CONFIG.marca + ', quiero hacer este pedido' + ((id || lastOrderId) ? ' (#' + (id || lastOrderId) + ')' : '') + ':\n' + orderLines().join('\n') +
-    '\nTotal: ' + T.count + (T.count === 1 ? ' taza' : ' tazas') + ' – ' + T.text +
-    (name ? '\nNombre: ' + name : '') + (phone ? '\nCelular: ' + phone : '') +
-    (lastLinks.imagen ? '\n\n🖼 Ver el diseño de mi pedido: ' + lastLinks.imagen : '') +
-    (lastLinks.fotos || []).map((f, i) => '\n📷 Mi foto' + ((lastLinks.fotos.length > 1) ? ' ' + (i + 1) : '') + ': ' + f).join('') +
-    (!lastLinks.imagen ? '\n📎 Te adjunto la imagen de mi pedido' + (cart.some(c => c.photo) ? ' y mi foto' : '') : '') + '\n(El envío lo confirmamos por aquí)';
+  const oid = id || lastOrderId, many = cart.length > 1;
+  const items = cart.map((c, k) => {
+    const L = [];
+    if (many) L.push('✨ Taza ' + (k + 1));
+    L.push('Referencia: ' + (c.photo ? 'Taza con mi foto' : c.code + ' (' + c.collection + ')'));
+    L.push('Color: ' + c.colorName);
+    if (c.text) L.push('Texto: “' + c.text + '” (letra ' + c.fontName + ', color ' + (c.tcolorName || 'Negro') + ', ' + c.place + ')');
+    L.push('Cantidad: ' + c.qty + (c.qty === 1 ? ' taza' : ' tazas'));
+    const u = lineUnit(c); L.push('Valor unitario: ' + (u == null ? 'por confirmar' : money(u)));
+    return L.map((t, n) => (t.startsWith('✨') ? t : ((n - (many ? 1 : 0)) % 2 ? '🖤 ' : '🩷 ') + t)).join('\n');
+  });
+  const fotos = (lastLinks.fotos || []).map((f, i) => '📷 Mi foto' + (lastLinks.fotos.length > 1 ? ' ' + (i + 1) : '') + ': ' + f);
+  return '✨ ¡Hola, ' + CONFIG.marca + '! 💕\n\n' +
+    'Quisiera realizar el siguiente pedido' + (oid ? ' (#' + oid + ')' : '') + ':\n\n' +
+    items.join('\n\n') + '\n\n' +
+    '💰 Total del pedido: ' + T.text + (many || T.count > 1 ? ' (' + T.count + ' tazas)' : '') + '\n\n' +
+    (name ? '👤 Nombre: ' + name + '\n' : '') + (phone ? '📱 Celular: ' + phone + '\n' : '') + (name || phone ? '\n' : '') +
+    (lastLinks.imagen ? '🖼 Ver el diseño de mi pedido: ' + lastLinks.imagen + '\n' + fotos.map(f => f + '\n').join('') + '\n'
+                      : '📎 Te adjunto la imagen de mi pedido' + (cart.some(c => c.photo) ? ' y mi foto' : '') + '.\n\n') +
+    '🚚 El costo y los detalles del envío los confirmamos por este medio.\n\n' +
+    '¡Muchas gracias! 💖\n' + CONFIG.marca + ' – Diseña, Regala y Sorprende.';
 }
 async function buildOrderImage(type) {
   const Wd = 1080, DW = 620, DH = Math.round(DW * 196 / 439), pad = 40, rowH = DH + 70;
