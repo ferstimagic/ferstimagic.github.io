@@ -823,13 +823,17 @@ function avisoImagen(show) {
   let a = $('#pc-warn');
   if (!a) { a = document.createElement('div'); a.id = 'pc-warn'; a.setAttribute('role', 'alert');
     a.style.cssText = 'padding:14px 16px;border-radius:16px;background:#FFF3D6;border:2px solid #E39B0B;color:#5A3A00;font-size:15px;line-height:1.5';
-    a.innerHTML = '<b>⚠️ ¡Espera! Aún no guardas la imagen de tu pedido.</b><br>Sin ella no sabemos cómo va tu taza (diseño, letra y dónde va el nombre). Toca <b>⬇ Guardar imagen</b> y luego adjúntala en el chat con el clip 📎.<br><span style="font-size:13px">Si ya la tienes, vuelve a tocar <b>Abrir chat</b>.</span>';
     $('#pc-open').before(a); }
+  const phone = isPhoneUA(), how = phone ? 'adjúntala con el clip 📎 → <b>Galería</b>' : 'pégala con <b>Ctrl + V</b>';
+  a.innerHTML = (imgSaved
+      ? '<b>⚠️ ¡No olvides la imagen de tu pedido!</b><br>Cuando se abra el chat, ' + how + ' antes de enviar el mensaje.'
+      : '<b>⚠️ ¡Espera! Aún no guardas la imagen de tu pedido.</b><br>Toca <b>⬇ Guardar imagen</b> y, cuando se abra el chat, ' + how + '.') +
+    '<br>Sin ella no sabemos cómo va tu taza (diseño, letra y dónde va el nombre).<br><span style="font-size:13px">¿Listo? Vuelve a tocar <b>Abrir chat de FerSti Magic</b>.</span>';
   a.classList.toggle('hidden', !show);
   if (show) a.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 $('#pc-open').addEventListener('click', e => {
-  if (CONFIG.apiUrl || imgSaved || warned) return;
+  if (CONFIG.apiUrl || warned) return;
   e.preventDefault(); warned = true; avisoImagen(true);
 });
 $('#c-photo').addEventListener('click', async () => {
@@ -865,7 +869,7 @@ $('#c-photo').addEventListener('click', async () => {
       '<img src="' + url + '" alt="Imagen del pedido" style="width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC" draggable="true">' +
       '<a href="' + url + '" download="pedido-fersti-magic.jpg" class="btn btn-line" style="min-height:48px;font-size:15px;width:100%;margin-bottom:12px">⬇ ' + saveTxt + '</a>' +
       '<div style="font-size:14px;line-height:1.6">' + steps + '</div>';
-    const dl = box.querySelector('a[download]'); if (dl) dl.addEventListener('click', () => { imgSaved = true; avisoImagen(false); });
+    const dl = box.querySelector('a[download]'); if (dl) dl.addEventListener('click', () => { imgSaved = true; if ($('#pc-warn') && !$('#pc-warn').classList.contains('hidden')) avisoImagen(true); });
     box.classList.remove('hidden');
     $('#pc-open').classList.remove('hidden');
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
