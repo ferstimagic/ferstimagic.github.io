@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Pacifico&family=Great+Vibes&family=Bebas+Neue&family=Lobster&family=Chewy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Pacifico&family=Great+Vibes&family=Bebas+Neue&family=Lobster&family=Chewy&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#D1237A;--pink-dark:#A51A60;--pink-soft:#FFC2DF;--pink-bg:#FFE4F1;--ink:#17171A;--muted:#4A4A52;--line:#E6E4DC;--bg:#F7F6F2}
 *{box-sizing:border-box}
@@ -310,11 +310,25 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
           </label>
           <input id="v-photo" type="file" accept="image/*" style="display:none">
           <span id="v-photo-msg" style="font-size:13px;color:#4A4A52">Usa una foto clara y con buena luz. Nos llega junto con tu pedido.</span>
+          <span style="font-weight:700;margin-top:6px">Frases a los lados de la foto <span style="font-weight:400;color:#4A4A52">(opcional, +$3.000)</span></span>
+          <label for="v-f1" style="font-size:14px">Frase del lado izquierdo</label>
+          <textarea id="v-f1" class="field" rows="2" maxlength="60" placeholder="Ej: Yo y mi casa serviremos a Dios" style="min-height:64px;padding:10px 14px;resize:vertical"></textarea>
+          <label for="v-f2" style="font-size:14px">Frase del lado derecho</label>
+          <textarea id="v-f2" class="field" rows="3" maxlength="140" placeholder="Ej: un versículo, un mensaje o una dedicatoria" style="min-height:80px;padding:10px 14px;resize:vertical"></textarea>
+          <span style="font-size:12px;color:#4A4A52">La foto queda al frente y las frases a cada lado, con letra elegante.</span>
         </div>
         <label for="v-text" style="font-weight:600">Nombre o fecha <span style="font-weight:400;color:#4A4A52">(opcional, +<span id="v-extra"></span>)</span></label>
         <div style="display:flex;gap:8px;align-items:stretch">
-          <input id="v-text" class="field" type="text" maxlength="22" placeholder="Nombre o fecha" autocomplete="off">
+          <input id="v-text" class="field" type="text" maxlength="60" placeholder="Nombre o fecha" autocomplete="off">
           <div style="display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0"><div class="stepper" aria-label="Tamaño de la letra"><button id="size-down" aria-label="Letra más pequeña">−</button><span id="size-n">26</span><button id="size-up" aria-label="Letra más grande">+</button></div><span style="font-size:11px;color:#4A4A52">Tamaño letra</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button type="button" id="emo-open" class="btn" style="min-height:46px;font-size:15px;border:2px solid #D1237A;background:#FFF0F7;color:#A51A60;justify-content:flex-start;padding:0 18px">😊 Emojis <span id="emoji-to" style="font-weight:400;font-size:13px;color:#4A4A52">(al nombre)</span></button>
+          <div id="emo-panel" class="hidden" style="border:2px solid #E6E4DC;border-radius:18px;background:#fff;overflow:hidden">
+            <div id="emo-tabs" style="display:flex;overflow-x:auto;gap:2px;padding:6px;background:#F5F3EC;border-bottom:1px solid #E6E4DC"></div>
+            <div id="emo-name" style="padding:8px 12px 2px;font-size:12px;font-weight:600;color:#4A4A52"></div>
+            <div id="emo-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:2px;padding:6px 8px 10px;max-height:230px;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
+          </div>
         </div>
         <div id="text-tools" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
           <button class="btn" id="dir-btn" style="min-height:44px;padding:0 16px;font-size:14px;border:2px solid #D1237A;background:#FFF0F7;color:#A51A60">Poner vertical</button>
@@ -324,6 +338,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(247,246,242,.92);backdro
         <div class="fonts" id="fonts"></div>
         <span style="font-weight:600;font-size:14px">Color de la letra: <span id="tc-name"></span></span>
         <div class="swatches" id="tcolors"></div>
+        <span style="font-weight:600;font-size:14px">Segundo color <span style="font-weight:400;color:#4A4A52">(opcional, para la última palabra)</span>: <span id="tc2-name">Ninguno</span></span>
+        <div class="swatches" id="tcolors2"></div>
       </div>
       <div style="display:flex;align-items:center;gap:14px">
         <span style="font-weight:600">Cantidad</span>
@@ -406,10 +422,19 @@ const CONFIG = {
 const COLLECTIONS = [
   { id: 'navidad', key: 'N', start: 16, count: 15, name: 'Navidad', bg: '#FFE4F1' },
   { id: 'navidad-especial', key: 'Ng', start: 1, count: 6, name: 'Navidad edición especial 20×20', bg: '#FFE4F1' },
+  { id: 'equipos', key: 'E', start: 1, count: 10, name: 'Equipos y Colombia', bg: '#DDE6FF' },
+  { id: 'grados', key: 'G', start: 1, count: 3, name: 'Grados', bg: '#FFF3C8' },
+  { id: 'fe', key: 'J', start: 1, count: 1, name: 'Fe y bendiciones', bg: '#FFE4F1' },
   { id: 'frases', key: 'F', start: 46, count: 15, name: 'Frases', bg: '#FFF3C8' },
-  { id: 'tiernos', key: 'T', start: 1, count: 15, name: 'Tiernos', bg: '#E3F4E8' },
-  { id: 'animalitos', key: 'A', start: 31, count: 15, name: 'Animalitos', bg: '#E3F4E8' },
+  { id: 'tiernos', key: 'T', start: 1, count: 16, name: 'Tiernos', bg: '#E3F4E8' },
+  { id: 'animalitos', key: 'A', start: 31, count: 17, name: 'Animalitos', bg: '#E3F4E8' },
   { id: 'caras-y-bocas', key: 'C', start: 1, count: 60, name: 'Caras y bocas', bg: '#DDE6FF' },
+  { id: 'caras-nuevos', key: 'K', start: 1, count: 30, name: 'Caras y bocas · Nuevos', bg: '#DDE6FF' },
+  { id: 'halloween', key: 'H', start: 1, count: 21, name: 'Halloween', bg: '#FFE9D2' },
+  { id: 'starbucks', key: 'S', start: 1, count: 5, name: 'Estilo Starbucks', bg: '#E3F4E8' },
+  { id: 'musica', key: 'U', start: 1, count: 4, name: 'Música y K-pop', bg: '#EDE3FF' },
+  { id: 'navidad-caras', key: 'Nc', start: 1, count: 23, name: 'Navidad · Caras y bocas', bg: '#FFE4F1' },
+  { id: 'patrones', key: 'P', start: 1, count: 8, name: 'Patrones', bg: '#FFF3C8' },
   { id: 'personajes', key: 'M', start: 1, count: 105, name: 'Muñecos y personajes', bg: '#DDE6FF' }
 ];
 const COLORS = [
@@ -458,7 +483,7 @@ $('#collection-cards').innerHTML = `
     <div class="body"><h3>Personaliza la taza con tu foto</h3><button class="btn btn-pink" id="open-photo">Subir mi foto</button></div>
   </article>` + COLLECTIONS.map(c => `
   <article class="card" id="${c.id}">
-    <div class="cover" style="background:${c.bg}"><img src="${imgOf(codeOf(c, 0))}" alt="Portada de ${esc(c.name)}" loading="lazy"><span class="count">${c.count} diseños</span></div>
+    <div class="cover" style="background:${c.bg}"><img src="${imgOf(codeOf(c, 0))}" alt="Portada de ${esc(c.name)}" loading="lazy"><span class="count">${c.count} ${c.count === 1 ? 'diseño' : 'diseños'}</span></div>
     <div class="body"><h3>${esc(c.name)}</h3><button class="btn btn-dark" data-col="${c.id}">Ver diseños</button></div>
   </article>`).join('');
 $$('[data-col]').forEach(b => b.addEventListener('click', () => openGallery(b.dataset.col, true)));
@@ -485,8 +510,10 @@ window.addEventListener('hashchange', fromHash);
 /* ---------- vista 360 ---------- */
 const R = 94, CELL_H = 196, N = 40, SW = 2 * R / N;
 const PHOTO_COL = { id: 'tu-foto', key: 'FOTO', name: 'Taza con tu foto', bg: '#FFE4F1' };
-let photoDesign = '', photoOriginal = '';
-const st = { photoMode: false, sel: 0, angle: 130, color: 'azul', qty: 1, text: '', font: 'pacifico', tcolor: 'negro', size: 26, arc: 0, ty: 175, vertical: false, paused: false };
+let photoDesign = '', photoOriginal = '', photoImg = null, photoKey = '';
+const fontTried = new Set();
+const frases = () => [($('#v-f1') && $('#v-f1').value || '').trim(), ($('#v-f2') && $('#v-f2').value || '').trim()];
+const st = { tcolor2: '', photoMode: false, sel: 0, angle: 130, color: 'azul', qty: 1, text: '', font: 'pacifico', tcolor: 'negro', size: 26, arc: 0, ty: 175, vertical: false, paused: false };
 let drag = null, tdrag = null, raf = null, lastT = 0, lastCt = 1;
 const stage = $('#stage');
 stage.innerHTML = `
@@ -508,13 +535,20 @@ $('#fonts').innerHTML = FONTS.map(f => `<button class="font-opt" data-f="${f[0]}
 $$('.font-opt').forEach(b => b.addEventListener('click', () => { st.font = b.dataset.f; refresh(); }));
 $('#tcolors').innerHTML = TEXT_COLORS.map(c => `<button class="swatch" data-tc="${c[0]}" aria-label="Letra ${c[1]}" style="background:${c[2]}"></button>`).join('');
 $$('[data-tc]').forEach(b => b.addEventListener('click', () => { st.tcolor = b.dataset.tc; refresh(); }));
+$('#tcolors2').innerHTML = `<button class="swatch" data-tc2="" aria-label="Sin segundo color" style="background:#fff;position:relative;overflow:hidden"><span style="position:absolute;left:50%;top:-10%;width:3px;height:120%;background:#D7262E;transform:rotate(45deg)"></span></button>` +
+  TEXT_COLORS.map(c => `<button class="swatch" data-tc2="${c[0]}" aria-label="Segundo color ${c[1]}" style="background:${c[2]}"></button>`).join('');
+$$('[data-tc2]').forEach(b => b.addEventListener('click', () => { st.tcolor2 = b.dataset.tc2; refresh(); }));
 const tcol = () => TEXT_COLORS.find(c => c[0] === st.tcolor) || TEXT_COLORS[0];
+const tcol2 = () => TEXT_COLORS.find(c => c[0] === st.tcolor2) || null;
+// divide el texto: todo menos la última palabra / última palabra
+const splitLast = t => { const m = String(t).match(/^(.*\S)\s+(\S+)$/); return m ? [m[1] + ' ', m[2]] : [String(t), '']; };
+const colorWords = it => it.tcolor2Name ? (it.tcolorName || 'Negro') + ' + ' + it.tcolor2Name : (it.tcolorName || 'Negro');
 const glow = hex => hex === '#FFFFFF' ? '0 0 3px #17171A,0 0 6px #17171A,0 0 10px rgba(23,23,26,.8)' : '0 0 3px #fff,0 0 6px #fff,0 0 10px rgba(255,255,255,.9)';
 
 const col = () => COLORS.find(c => c[0] === st.color) || COLORS[5];
 const fnt = () => FONTS.find(f => f[0] === st.font) || FONTS[0];
 const txt = () => st.text.trim();
-const unit = () => (st.photoMode ? CONFIG.precioFoto : CONFIG.precio) + (txt() ? CONFIG.recargoTexto : 0);
+const unit = () => (st.photoMode ? CONFIG.precioFoto : CONFIG.precio) + (txt() || (st.photoMode && (frases()[0] || frases()[1])) ? CONFIG.recargoTexto : 0);
 const priceTxt = n => n == null ? 'Precio por confirmar' : money(n);
 const curCode = () => st.photoMode ? 'FOTO' : codeOf(current, st.sel);
 function placeholderDesign() {
@@ -558,6 +592,7 @@ function drawMug() {
 }
 
 function refresh() {
+  if (st.photoMode && photoImg) drawPhotoDesign();
   const c = current, code = curCode(), cl = col(), white = cl[0] === 'blanco', f = fnt(), t = txt();
   $('#v-col').textContent = st.photoMode ? 'Personalizada' : c.name; $('#v-title').textContent = st.photoMode ? 'Taza con tu foto' : 'Diseño ' + code;
   $('#v-price').textContent = priceTxt(unit());  $('#v-color').textContent = cl[1];
@@ -565,16 +600,20 @@ function refresh() {
   $$('[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === cl[0]));
   const tc = tcol(); $$('[data-tc]').forEach(b => b.classList.toggle('on', b.dataset.tc === tc[0])); $('#tc-name').textContent = tc[1];
   mugText.style.color = tc[2]; mugText.style.textShadow = glow(tc[2]);
+  const tc2 = tcol2(); $$('[data-tc2]').forEach(b => b.classList.toggle('on', b.dataset.tc2 === (tc2 ? tc2[0] : ''))); $('#tc2-name').textContent = tc2 ? tc2[1] : 'Ninguno';
+  { const [p1, p2] = splitLast(t); mugText.textContent = '';
+    if (tc2 && p2) { mugText.append(p1); const sp = document.createElement('span'); sp.textContent = p2; sp.style.color = tc2[2]; sp.style.textShadow = glow(tc2[2]); mugText.append(sp); }
+    else mugText.textContent = t; }
   $$('.font-opt').forEach(b => { b.classList.toggle('on', b.dataset.f === f[0]); const sp = $('.s', b); sp.textContent = t || 'Tu nombre'; sp.style.color = tcol()[2]; sp.style.textShadow = tcol()[2] === '#FFFFFF' ? glow('#FFFFFF') : 'none'; });
   $('#rim').style.background = white ? '#F2F1EC' : cl[2];
   $('#inside').style.background = 'radial-gradient(ellipse at 50% 85%,' + (white ? '#F4F3EF' : cl[2]) + ' 0%,' + (white ? '#C9C7C0' : cl[3]) + ' 100%)';
-  mugText.textContent = t; mugText.style.fontFamily = f[2]; mugText.style.fontSize = st.size + 'px';
+  mugText.style.fontFamily = f[2]; mugText.style.fontSize = st.size + 'px';
   $('#text-tools').classList.toggle('hidden', !t);
   $('#dir-btn').textContent = st.vertical ? 'Poner horizontal' : 'Poner vertical';
   $('#size-n').textContent = st.size; $('#qty').textContent = st.qty;
   $('#pause').textContent = st.paused ? 'Girar' : 'Pausar';
   const summary = (st.photoMode ? 'Diseño: Taza con mi foto' + (photoOriginal ? '' : ' (todavía sin foto)') : 'Diseño: ' + code + ' (' + c.name + ')') + '\nColor de interior, borde y oreja: ' + cl[1] +
-    (t ? '\nTexto: “' + t + '” – letra ' + f[1] + ', color ' + tcol()[1] + ' (' + placeWords() + ') +' + money(CONFIG.recargoTexto) : '') +
+    (t ? '\nTexto: “' + t + '” – letra ' + f[1] + ', color ' + tcol()[1] + (tcol2() && splitLast(t)[1] ? ' + ' + tcol2()[1] + ' (última palabra)' : '') + ' (' + placeWords() + ') +' + money(CONFIG.recargoTexto) : '') +
     '\nCantidad: ' + st.qty + (unit() == null ? ' – precio por confirmar' : ' × ' + money(unit()) + ' = ' + money(st.qty * unit()));
   $('#v-summary').textContent = summary;
   drawMug();
@@ -597,6 +636,52 @@ function openPhotoViewer() {
   Object.assign(st, { photoMode: true, sel: 0, angle: 130, qty: 1, paused: false, text: '' }); $('#v-text').value = '';
   refresh(); openM('viewer'); $('#viewer').scrollTop = 0; startSpin();
 }
+function dataURLtoBlob(d) { const [h, b] = d.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: (h.match(/:(.*?);/) || [, 'image/jpeg'])[1] }); }
+// diseño de la taza con foto: solo la foto, o la foto al frente con una frase a cada lado
+function wrapLines(x, text, maxW) {
+  const out = [];
+  text.split(/\n/).forEach(par => { let line = '';
+    par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width <= maxW || !line) line = t; else { out.push(line); line = w; } });
+    if (line) out.push(line); });
+  return out;
+}
+function fitText(x, text, family, maxW, maxH, maxSize) {
+  for (let sz = maxSize; sz >= 9; sz--) { x.font = sz + 'px ' + family; const L = wrapLines(x, text, maxW); if (L.length * sz * 1.22 <= maxH && L.every(l => x.measureText(l).width <= maxW)) return { sz, L }; }
+  x.font = '9px ' + family; return { sz: 9, L: wrapLines(x, text, maxW) };
+}
+function drawPhotoDesign() {
+  const im = photoImg; if (!im) return;
+  const [f1, f2] = frases(), ink = '#1F2A44';
+  const FT = "700 PX 'Playfair Display', Georgia, serif", FM = "italic 400 PX 'Playfair Display', Georgia, serif";
+  const room = txt() ? 58 : 0;
+  const key = [f1, f2, ink, room].join('|'); if (key === photoKey && photoDesign) return; photoKey = key;
+  if ((f1 || f2) && document.fonts && !fontTried.has('pf') && !document.fonts.check("700 20px 'Playfair Display'")) {
+    fontTried.add('pf'); Promise.all([document.fonts.load("700 20px 'Playfair Display'"), document.fonts.load("italic 400 20px 'Playfair Display'")]).then(() => { photoKey = ''; refresh(); }).catch(() => {});
+  }
+  const W = 600, H = 268, c2 = document.createElement('canvas'); c2.width = W; c2.height = H; const x = c2.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  const side = f1 || f2, bw = side ? 276 : 560, bh = (side ? 214 : 248) - room;
+  const sc = Math.min(bw / im.width, bh / im.height), w = im.width * sc, h = im.height * sc, px = (W - w) / 2, py = (H - room - h) / 2 + (room ? 4 : 0);
+  if (side) { x.fillStyle = '#F4F0E4'; x.strokeStyle = '#62743E'; x.lineWidth = 1.6; x.beginPath(); x.roundRect(px - 5, py - 5, w + 10, h + 10, 16); x.fill(); x.stroke(); }
+  x.save(); x.beginPath(); x.roundRect(px, py, w, h, 13); x.clip(); x.drawImage(im, px, py, w, h); x.restore();
+  if (side) {
+    const heart = (cx, cy, r, fill, stroke) => { x.beginPath(); for (let i = 0; i <= 60; i++) { const t = 2 * Math.PI * i / 60, hx = 16 * Math.sin(t) ** 3, hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); x[i ? 'lineTo' : 'moveTo'](cx + hx * r / 16, cy - hy * r / 16); } x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = 1.6; x.stroke(); } };
+    const block = (t, a, b, style, maxSz, top, bottom) => {
+      if (!t || b - a < 40) return;
+      const fam = style.replace('PX ', ''), mW = b - a, mH = H - 92;
+      let sz = maxSz, L;
+      for (; sz >= 9; sz--) { x.font = style.replace('PX', sz + 'px'); L = wrapLines(x, t, mW); if (L.length * sz * 1.25 <= mH && L.every(l => x.measureText(l).width <= mW)) break; }
+      x.font = style.replace('PX', sz + 'px'); x.fillStyle = ink; x.textAlign = 'center'; x.textBaseline = 'middle';
+      const lh = sz * 1.25, cx = (a + b) / 2, y0 = H / 2 - (L.length - 1) * lh / 2;
+      L.forEach((l, i) => x.fillText(l, cx, y0 + i * lh));
+      top(cx, y0 - lh / 2 - 16); bottom(cx, y0 + (L.length - 1) * lh + lh / 2 + 16);
+    };
+    block(f1, 14, px - 14, FT, 30, (cx, y) => heart(cx, y, 7, '#D7A867'),
+      (cx, y) => { x.strokeStyle = '#B89650'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(cx - 44, y); x.lineTo(cx - 12, y); x.moveTo(cx + 12, y); x.lineTo(cx + 44, y); x.stroke(); heart(cx, y, 5, '#B89650'); });
+    block(f2, px + w + 14, W - 14, FM, 22, (cx, y) => heart(cx, y, 8, null, '#62743E'), (cx, y) => heart(cx, y, 6, '#D6788C'));
+  }
+  photoDesign = c2.toDataURL('image/jpeg', 0.9);
+}
 function fileToImage(file) { return new Promise((ok, no) => { const u = URL.createObjectURL(file); const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; }); }
 $('#v-photo').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
@@ -606,12 +691,7 @@ $('#v-photo').addEventListener('change', async e => {
     const big = Math.min(1, 2000 / Math.max(im.width, im.height));
     const c1 = document.createElement('canvas'); c1.width = Math.round(im.width * big); c1.height = Math.round(im.height * big);
     c1.getContext('2d').drawImage(im, 0, 0, c1.width, c1.height); photoOriginal = c1.toDataURL('image/jpeg', 0.9);
-    // diseño para la taza: foto centrada sobre fondo blanco
-    const c2 = document.createElement('canvas'); c2.width = 600; c2.height = 268; const x = c2.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, 600, 268);
-    const sc = Math.min(560 / im.width, 248 / im.height), w = im.width * sc, h = im.height * sc;
-    x.save(); x.beginPath(); x.roundRect((600 - w) / 2, (268 - h) / 2, w, h, 14); x.clip(); x.drawImage(im, (600 - w) / 2, (268 - h) / 2, w, h); x.restore();
-    photoDesign = c2.toDataURL('image/jpeg', 0.85);
+    photoImg = im; photoKey = ''; drawPhotoDesign();
     $('#v-photo-label').textContent = 'Cambiar foto'; $('#v-photo-msg').textContent = '✓ Foto lista. Mírala en la taza y, si quieres, agrega un nombre.';
     st.paused = false; st.angle = 130; refresh();
   } catch (err) { $('#v-photo-msg').textContent = 'No pudimos abrir esa foto. Prueba con otra (JPG o PNG).'; }
@@ -622,10 +702,50 @@ $('#rot-l').onclick = () => rot(-45); $('#rot-r').onclick = () => rot(45);
 $('#pause').onclick = () => { st.paused = !st.paused; refresh(); };
 $('#qty-up').onclick = () => { st.qty = Math.min(99, st.qty + 1); refresh(); };
 $('#qty-down').onclick = () => { st.qty = Math.max(1, st.qty - 1); refresh(); };
+['#v-f1', '#v-f2'].forEach(id => $(id).addEventListener('input', () => { refresh(); }));
 $('#size-up').onclick = () => { st.size = Math.min(60, st.size + 2); refresh(); };
 $('#size-down').onclick = () => { st.size = Math.max(12, st.size - 2); refresh(); };
 $('#dir-btn').onclick = () => { st.vertical = !st.vertical; refresh(); };
-$('#v-text').addEventListener('input', e => { st.text = e.target.value.slice(0, 22); refresh(); });
+// panel de emojis (como el teclado del celular): categorías + cuadrícula con scroll
+const EMO = [
+  ['🕘', 'Recientes', []],
+  ['😀', 'Caritas', '😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 😐 😑 😶 😏 😒 🙄 😬 😮‍💨 🤥 😌 😔 😪 🤤 😴 😷 🤒 🤕 🤢 🤧 🥵 🥶 🥴 😵 🤯 🤠 🥳 😎 🤓 🧐 😕 😟 🙁 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😈 👿 💀 🤡 👻 👽 🤖 💩 😺 😸 😹 😻 😼 😽 🙀 😿 😾'],
+  ['❤️', 'Corazones', '❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ♥️ 💌 💋 💍 💎 🌹 🥀 🌷 🌸 🌺 🌻 🌼 💐 ✨ 💫 ⭐ 🌟 💥 🔥 🎀 🏵️ 🪷'],
+  ['👍', 'Manos y gente', '👍 👎 👌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤝 👏 🙌 👐 🤲 🙏 ✍️ 💅 💪 🦾 🧠 👀 👁️ 👅 👄 👶 🧒 👦 👧 🧑 👨 👩 🧔 👴 👵 👨‍👩‍👧 👨‍👩‍👦 👨‍👩‍👧‍👦 👩‍👧 👨‍👧 👪 💃 🕺 🙋 🙆 🤷 🤦 👸 🤴 🎅 🤶 🧑‍🎄 👰 🤵 🧑‍🎓 👨‍🎓 👩‍🎓 👮 👷 👨‍🍳 👩‍🍳 🧑‍⚕️ 🧑‍🏫'],
+  ['🐶', 'Animales', '🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🐢 🐍 🦎 🐙 🦑 🦐 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦒 🐘 🦏 🐪 🐫 🦘 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🦚 🦜 🦢 🕊️ 🐇 🐾 🐉 🐲'],
+  ['🌈', 'Naturaleza', '🌈 ☀️ 🌤️ ⛅ ☁️ 🌧️ ⛈️ ❄️ ☃️ ⛄ 🌊 💧 🔥 🌙 🌝 🌛 🌎 🌍 🌏 🪐 🌋 🏔️ ⛰️ 🏝️ 🏖️ 🌴 🌵 🌳 🌲 🌱 🌿 ☘️ 🍀 🍁 🍂 🍃 🌾 🍄 🐚'],
+  ['🍔', 'Comida', '🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🌽 🥕 🍞 🥐 🧀 🥚 🍳 🥓 🥩 🍗 🌭 🍔 🍟 🍕 🌮 🌯 🥗 🍝 🍜 🍣 🍤 🍦 🍧 🍨 🍩 🍪 🎂 🍰 🧁 🍫 🍬 🍭 🍿 ☕ 🍵 🧃 🥤 🍺 🍻 🥂 🍷 🍹 🍾'],
+  ['🎉', 'Fiestas', '🎉 🎊 🎈 🎁 🎀 🎂 🎄 🎅 🤶 ⛄ 🦌 🔔 🕯️ 🪅 🎆 🎇 🧨 ✨ 🎃 👻 🕸️ 💐 🎓 🏆 🥇 🥈 🥉 🏅 🎖️ 👑 💍 🥂 🍾 🪩 🎵 🎶 🎤 🎧 🎸 🥁 🎹'],
+  ['⚽', 'Deportes', '⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🎱 🏓 🏸 🥅 ⛳ 🏹 🎣 🥊 🥋 🎽 🛹 ⛸️ 🥇 🏆 🏅 🚴 🏊 🏃 🏋️ 🧘 🤸 ⚔️ 🎯 🎮 🕹️ 🎲 🧩'],
+  ['🚗', 'Viajes', '🚗 🚕 🚙 🚌 🏎️ 🚓 🚑 🚒 🚚 🚜 🏍️ 🚲 ✈️ 🛫 🛬 🚀 🛸 🚁 ⛵ 🚤 🛳️ 🚂 🚇 🏠 🏡 🏢 🏫 🏥 ⛪ 🕌 🕍 🏰 🗼 🗽 🎡 🎢 🏕️ 🗺️ 🧭 🌅 🌄 🌆 🌃'],
+  ['💡', 'Objetos', '📱 💻 🖥️ ⌚ 📷 📸 🎥 📺 📻 ⏰ 💡 🔦 🕯️ 📚 📖 📝 ✏️ 🖊️ 🖌️ 📌 📎 ✂️ 🔑 🔒 🔓 🧸 🪆 🛍️ 🎒 👓 🕶️ 👜 👛 👑 💄 👗 👕 👖 👟 👠 🧢 🎩 💍 💎 ☕ 🏺 🪴 🕰️ 🛏️ 🧳'],
+  ['✝️', 'Símbolos', '✝️ ☦️ ✡️ ☪️ 🕉️ ☮️ ☯️ 🙏 ⛪ 🕊️ ✔️ ✅ ❌ ❗ ❓ ‼️ ⁉️ 💯 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 ♾️ ♻️ ⚜️ 🔱 ➕ ➖ ✖️ ➗ ➡️ ⬅️ ⬆️ ⬇️ ↔️ 🔄 ™️ ©️ ®️ ⭐ 🌟 ✨ ⚡ 🔥 💥 💫 💤 💬 💭 🗯️ 🎶 🆕 🆒 🆓 🔝 🔜 ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ ♐ ♑ ♒ ♓']
+].map(([ic, name, list]) => [ic, name, typeof list === 'string' ? list.split(/\s+/).filter((e, i, a) => e && a.indexOf(e) === i) : list]);
+let emojiTarget = 'v-text', emoTab = 1;
+const recientes = () => { try { return JSON.parse(localStorage.getItem('fersti_emojis') || '[]'); } catch (e) { return []; } };
+const guardaReciente = e => { try { localStorage.setItem('fersti_emojis', JSON.stringify([e, ...recientes().filter(x => x !== e)].slice(0, 24))); } catch (e2) {} };
+['v-text', 'v-f1', 'v-f2'].forEach(id => { const el = $('#' + id); if (el) el.addEventListener('focus', () => { emojiTarget = id; $('#emoji-to').textContent = id === 'v-text' ? '(al nombre)' : id === 'v-f1' ? '(a la frase izquierda)' : '(a la frase derecha)'; }); });
+function pintaEmojis() {
+  $('#emo-tabs').innerHTML = EMO.map((c, i) => `<button type="button" data-tab="${i}" aria-label="${c[1]}" style="flex:0 0 auto;width:42px;height:40px;border:0;border-radius:10px;font-size:21px;cursor:pointer;background:${i === emoTab ? '#fff' : 'transparent'};box-shadow:${i === emoTab ? '0 1px 4px rgba(0,0,0,.2)' : 'none'}">${c[0]}</button>`).join('');
+  const lista = emoTab === 0 ? recientes() : EMO[emoTab][2];
+  $('#emo-name').textContent = EMO[emoTab][1].toUpperCase();
+  $('#emo-grid').innerHTML = lista.length ? lista.map(e => `<button type="button" class="emo" data-e="${e}" style="height:42px;border:0;background:transparent;border-radius:10px;font-size:25px;cursor:pointer">${e}</button>`).join('') : '<span style="grid-column:1/-1;padding:14px;font-size:13px;color:#4A4A52">Aquí van los emojis que uses.</span>';
+  $('#emo-grid').scrollTop = 0;
+}
+function insertaEmoji(e) {
+  let el = $('#' + emojiTarget); if (!el || el.offsetParent === null) { el = $('#v-text'); emojiTarget = 'v-text'; }
+  const pos = Array.from(el.value.slice(0, el.selectionStart ?? el.value.length)).length, a = Array.from(el.value);
+  a.splice(pos, 0, e); el.value = a.join('');
+  const np = a.slice(0, pos + 1).join('').length;
+  try { el.setSelectionRange(np, np); } catch (x) {}
+  el.dispatchEvent(new Event('input', { bubbles: true })); guardaReciente(e);
+}
+$('#emo-open').addEventListener('click', () => { const p = $('#emo-panel'); p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) { emoTab = recientes().length ? 0 : 1; pintaEmojis(); } });
+$('#emo-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { emoTab = +b.dataset.tab; pintaEmojis(); } });
+// pointerdown con preventDefault: el campo no pierde el cursor al tocar un emoji
+$('#emo-panel').addEventListener('pointerdown', e => { if (e.target.closest('.emo')) e.preventDefault(); });
+$('#emo-grid').addEventListener('click', e => { const b = e.target.closest('.emo'); if (b) insertaEmoji(b.dataset.e); });
+$('#v-text').addEventListener('input', e => { const was = txt(); st.text = Array.from(e.target.value).slice(0, 22).join(''); if (e.target.value !== st.text) e.target.value = st.text; if (st.photoMode && !was && txt()) { st.ty = 191; st.arc = 0; st.vertical = false; } refresh(); });
 
 stage.addEventListener('pointerdown', e => {
   if (e.target === mugText) {
@@ -648,7 +768,7 @@ stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercan
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('fersti_carrito') || '[]'); if (!Array.isArray(cart)) cart = []; } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('fersti_carrito', JSON.stringify(cart)); } catch (e) {} };
-const lineUnit = it => (it.photo ? CONFIG.precioFoto : CONFIG.precio) + (it.text ? CONFIG.recargoTexto : 0);
+const lineUnit = it => (it.photo ? CONFIG.precioFoto : CONFIG.precio) + (it.text || it.f1 || it.f2 ? CONFIG.recargoTexto : 0);
 const itemImg = it => it.photo || imgOf(it.code);
 const photoOriginals = {};
 const lineTotalTxt = it => lineUnit(it) == null ? 'precio por confirmar' : it.qty + ' × ' + money(lineUnit(it)) + ' = ' + money(it.qty * lineUnit(it));
@@ -659,7 +779,7 @@ function cartTotals() {
 }
 function orderLines() {
   return cart.map((c, k) => (k + 1) + '. ' + (c.photo ? 'Taza con mi foto' : c.code + ' (' + c.collection + ')') + ' – color ' + c.colorName +
-    (c.text ? ' – texto “' + c.text + '” (letra ' + c.fontName + ', color ' + (c.tcolorName || 'Negro') + '; ' + c.place + ')' : '') +
+    (c.text ? ' – texto “' + c.text + '” (letra ' + c.fontName + ', color ' + colorWords(c) + '; ' + c.place + ')' : '') +
     ' – ' + lineTotalTxt(c));
 }
 
@@ -671,11 +791,12 @@ $('#add-cart').addEventListener('click', () => {
   if (pid) photoOriginals[pid] = photoOriginal;
   const item = { code: curCode(), collection: c.name, photo: st.photoMode ? photoDesign : '', photoId: pid, colorId: cl[0], colorName: cl[1], hex: cl[2], qty: st.qty,
     text: t, fontId: f[0], fontName: f[1], fontCss: f[2], place: t ? placeWords() : '',
-    arc: st.arc, ty: st.ty, size: st.size, vertical: st.vertical, tcolorId: tcol()[0], tcolorName: tcol()[1], tcolorHex: tcol()[2] };
-  const same = item.photo ? null : cart.find(x => !x.photo && x.code === item.code && x.colorId === item.colorId && x.text === item.text && (!item.text || (x.fontId === item.fontId && x.place === item.place && x.tcolorId === item.tcolorId)));
+    arc: st.arc, ty: st.ty, size: st.size, vertical: st.vertical, tcolorId: tcol()[0], tcolorName: tcol()[1], tcolorHex: tcol()[2], tcolor2Name: t && tcol2() && splitLast(t)[1] ? tcol2()[1] : '', tcolor2Hex: t && tcol2() && splitLast(t)[1] ? tcol2()[2] : '',
+    f1: st.photoMode ? frases()[0] : '', f2: st.photoMode ? frases()[1] : '' };
+  const same = item.photo ? null : cart.find(x => !x.photo && x.code === item.code && x.colorId === item.colorId && x.text === item.text && (!item.text || (x.fontId === item.fontId && x.place === item.place && x.tcolorId === item.tcolorId && x.tcolor2Name === item.tcolor2Name)));
   if (same) same.qty = Math.min(99, same.qty + item.qty); else cart.push(item);
   save(); renderCart(); closeM('viewer');
-  if (item.photo) { photoOriginal = ''; photoDesign = ''; $('#v-photo-label').textContent = 'Subir mi foto'; $('#v-photo-msg').textContent = 'Usa una foto clara y con buena luz. Nos llega junto con tu pedido.'; }
+  if (item.photo) { photoOriginal = ''; photoDesign = ''; photoImg = null; photoKey = ''; $('#v-f1').value = ''; $('#v-f2').value = ''; $('#v-photo-label').textContent = 'Subir mi foto'; $('#v-photo-msg').textContent = 'Usa una foto clara y con buena luz. Nos llega junto con tu pedido.'; }
   const tt = $('#toast'); tt.classList.add('show'); clearTimeout(tt._t); tt._t = setTimeout(() => tt.classList.remove('show'), 2200);
 });
 
@@ -694,7 +815,7 @@ function renderCart() {
         <b style="font-size:18px">${it.photo ? 'Taza con tu foto' : esc(it.code)}</b>
         <span style="font-size:14px;color:#4A4A52">${esc(it.collection)}</span>
         <span style="font-size:14px"><span class="dot" style="background:${it.hex}"></span>${esc(it.colorName)}</span>
-        ${it.text ? `<span style="font-size:14px">Texto: <span style="font-family:${it.fontCss};font-size:18px;color:${it.tcolorHex || '#17171A'};text-shadow:${glow(it.tcolorHex || '#17171A')}">${esc(it.text)}</span> <span style="color:#4A4A52">(${esc(it.fontName)} · ${esc(it.tcolorName || 'Negro')} · ${esc(it.place)})</span></span>` : ''}
+        ${it.text ? `<span style="font-size:14px">Texto: <span style="font-family:${it.fontCss};font-size:18px;color:${it.tcolorHex || '#17171A'};text-shadow:${glow(it.tcolorHex || '#17171A')}">${it.tcolor2Hex ? esc(splitLast(it.text)[0]) + '<span style="color:' + it.tcolor2Hex + ';text-shadow:' + glow(it.tcolor2Hex) + '">' + esc(splitLast(it.text)[1]) + '</span>' : esc(it.text)}</span> <span style="color:#4A4A52">(${esc(it.fontName)} · ${esc(colorWords(it))} · ${esc(it.place)})</span></span>` : ''}
         <b style="color:#A51A60">${lineUnit(it) == null ? 'Cantidad ' + it.qty + ' · precio por confirmar' : it.qty + ' × ' + money(lineUnit(it)) + ' = ' + money(it.qty * lineUnit(it))}</b>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
@@ -766,7 +887,9 @@ function orderText(id) {
     if (many) L.push('✨ Taza ' + (k + 1));
     L.push('Referencia: ' + (c.photo ? 'Taza con mi foto' : c.code + ' (' + c.collection + ')'));
     L.push('Color: ' + c.colorName);
-    if (c.text) L.push('Texto: “' + c.text + '” (letra ' + c.fontName + ', color ' + (c.tcolorName || 'Negro') + ', ' + c.place + ')');
+    if (c.text) L.push('Texto: “' + c.text + '” (letra ' + c.fontName + ', color ' + colorWords(c) + ', ' + c.place + ')');
+    if (c.f1) L.push('Frase lado izquierdo: “' + c.f1 + '”');
+    if (c.f2) L.push('Frase lado derecho: “' + c.f2 + '”');
     L.push('Cantidad: ' + c.qty + (c.qty === 1 ? ' taza' : ' tazas'));
     const u = lineUnit(c); L.push('Valor unitario: ' + (u == null ? 'por confirmar' : money(u)));
     return L.map((t, n) => (t.startsWith('✨') ? t : ((n - (many ? 1 : 0)) % 2 ? '🖤 ' : '🩷 ') + t)).join('\n');
@@ -809,7 +932,10 @@ async function buildOrderImage(type) {
       x.translate(tx, ty); if (it.vertical) x.rotate(-Math.PI / 2);
       x.font = Math.round((it.size || 26) * k) + 'px ' + f[2]; x.textAlign = 'center'; x.textBaseline = 'middle';
       const th_ = it.tcolorHex || '#17171A'; x.lineJoin = 'round'; x.strokeStyle = th_ === '#FFFFFF' ? '#17171A' : '#fff'; x.lineWidth = 8 * k; x.strokeText(it.text, 0, 0);
-      x.fillStyle = th_; x.fillText(it.text, 0, 0);
+      if (it.tcolor2Hex) {
+        const [a1, a2] = splitLast(it.text), wA = x.measureText(a1).width, wT = x.measureText(it.text).width; x.textAlign = 'left';
+        x.fillStyle = th_; x.fillText(a1, -wT / 2, 0); x.fillStyle = it.tcolor2Hex; x.fillText(a2, -wT / 2 + wA, 0);
+      } else { x.fillStyle = th_; x.fillText(it.text, 0, 0); }
     }
     x.restore();
     x.strokeStyle = '#D4D2CA'; x.lineWidth = 2; x.strokeRect(pad, y, DW, DH);
@@ -821,7 +947,7 @@ async function buildOrderImage(type) {
     x.font = '500 22px Inter, sans-serif'; x.fillStyle = '#4A4A52'; x.fillText(it.collection.slice(0, 26), cx0, ly); ly += 40;
     x.beginPath(); x.arc(cx0 + 14, ly - 8, 14, 0, Math.PI * 2); x.fillStyle = it.hex; x.fill(); x.strokeStyle = '#17171A'; x.lineWidth = 2; x.stroke();
     x.fillStyle = '#17171A'; x.font = '600 24px Inter, sans-serif'; x.fillText('Color ' + it.colorName, cx0 + 38, ly); ly += 38;
-    if (it.text) { x.font = '500 21px Inter, sans-serif'; x.fillText('Letra ' + it.fontName + ' · tamaño ' + (it.size || 26), cx0, ly); ly += 30; x.fillText('Letra color ' + (it.tcolorName || 'Negro') + ' · ' + (it.vertical ? 'vertical' : 'horizontal'), cx0, ly); ly += 34; }
+    if (it.text) { x.font = '500 21px Inter, sans-serif'; x.fillText('Letra ' + it.fontName + ' · tamaño ' + (it.size || 26), cx0, ly); ly += 30; x.fillText('Letra color ' + colorWords(it) + ' · ' + (it.vertical ? 'vertical' : 'horizontal'), cx0, ly); ly += 34; }
     x.fillStyle = '#A51A60'; x.font = '700 28px Fredoka, sans-serif'; x.fillText(lineUnit(it) == null ? 'Cant. ' + it.qty + ' · por confirmar' : it.qty + ' × ' + money(lineUnit(it)) + ' = ' + money(it.qty * lineUnit(it)), cx0, ly);
     y += rowH;
   }
@@ -839,10 +965,11 @@ function avisoImagen(show) {
   if (!a) { a = document.createElement('div'); a.id = 'pc-warn'; a.setAttribute('role', 'alert');
     a.style.cssText = 'padding:14px 16px;border-radius:16px;background:#FFF3D6;border:2px solid #E39B0B;color:#5A3A00;font-size:15px;line-height:1.5';
     $('#pc-open').before(a); }
-  const phone = isPhoneUA(), how = phone ? 'adjúntala con el clip 📎 → <b>Galería</b>' : 'pégala con <b>Ctrl + V</b>';
+  const phone = isPhoneUA(), nf = cart.filter(c => c.photo).length, yF = nf ? (nf > 1 ? ' y tus fotos' : ' y tu foto') : '';
+  const how = phone ? 'adjunta la imagen del pedido' + yF + ' con el clip 📎 → <b>Galería</b>' : 'pega la imagen con <b>Ctrl + V</b>' + (nf ? ' y adjunta ' + (nf > 1 ? 'tus fotos' : 'tu foto') + ' con el clip 📎' : '');
   a.innerHTML = (imgSaved
-      ? '<b>⚠️ ¡No olvides la imagen de tu pedido!</b><br>Cuando se abra el chat, ' + how + ' antes de enviar el mensaje.'
-      : '<b>⚠️ ¡Espera! Aún no guardas la imagen de tu pedido.</b><br>Toca <b>⬇ Guardar imagen</b> y, cuando se abra el chat, ' + how + '.') +
+      ? '<b>⚠️ ¡No olvides la imagen de tu pedido' + yF + '!</b><br>Cuando se abra el chat, ' + how + ' antes de enviar el mensaje.'
+      : '<b>⚠️ ¡Espera! Aún no bajas ' + (nf ? 'las imágenes' : 'la imagen') + ' de tu pedido.</b><br>Toca <b>⬇ ' + (nf ? 'Bajar imágenes' : 'Bajar imagen') + ' para enviar al chat</b> y, cuando se abra el chat, ' + how + '.') +
     '<br>Sin ella no sabemos cómo va tu taza (diseño, letra y dónde va el nombre).<br><span style="font-size:13px">¿Listo? Vuelve a tocar <b>Abrir chat de FerSti Magic</b>.</span>';
   a.classList.toggle('hidden', !show);
   if (show) a.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -875,16 +1002,29 @@ $('#c-photo').addEventListener('click', async () => {
     if (!isPhone) { try { const png = await buildOrderImage('image/png'); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); copied = true; imgSaved = true; } catch (e) {} }
     const url = URL.createObjectURL(blob);
     const box = $('#pc-steps');
-    const saveTxt = isIOS ? 'Guardar imagen (luego “Guardar en Fotos”)' : 'Guardar imagen';
+    const fotos = cart.filter(c => c.photo).map(c => photoOriginals[c.photoId] || c.photo);
+    const saveTxt = (fotos.length ? 'Bajar imágenes' : 'Bajar imagen') + ' para enviar al chat' + (isIOS ? ' (luego “Guardar en Fotos”)' : '');
+    const yFoto = fotos.length ? (fotos.length > 1 ? ' y tus fotos' : ' y tu foto') : '';
     const steps = isPhone
-      ? '<b>1.</b> Toca <b>Guardar imagen</b> (¡importante!).<br><b>2.</b> Toca <b>Abrir chat de FerSti Magic</b>: se abre nuestro WhatsApp con tu pedido escrito.<br><b>3.</b> En el chat toca el clip 📎 → <b>Galería</b> y envía la imagen (es la más reciente).'
-      : (copied ? '<b>✓ La imagen ya quedó copiada.</b><br>Toca <b>Abrir chat de FerSti Magic</b> y en el chat pega la imagen con <b>Ctrl + V</b>.'
-                : 'Toca <b>Guardar imagen</b>, luego <b>Abrir chat de FerSti Magic</b> y adjunta la imagen con el clip 📎.');
-    box.innerHTML = '<b style="font-size:16px">Último paso: guarda esta imagen y adjúntala en el chat 👇</b>' +
+      ? '<b>1.</b> Toca <b>⬇ ' + saveTxt + '</b> (¡importante!).<br><b>2.</b> Toca <b>Abrir chat de FerSti Magic</b>: se abre nuestro WhatsApp con tu pedido escrito.<br><b>3.</b> En el chat toca el clip 📎 → <b>Galería</b> y envía la imagen del pedido' + yFoto + ' (puedes marcar varias a la vez).'
+      : (copied ? '<b>✓ La imagen del pedido ya quedó copiada.</b><br>Toca <b>Abrir chat de FerSti Magic</b> y en el chat pégala con <b>Ctrl + V</b>.' + (fotos.length ? '<br>Luego adjunta también ' + (fotos.length > 1 ? 'tus fotos' : 'tu foto') + ' con el clip 📎 (o arrástrala al chat).' : '')
+                : 'Toca <b>⬇ ' + saveTxt + '</b>, luego <b>Abrir chat de FerSti Magic</b> y adjunta la imagen' + yFoto + ' con el clip 📎.');
+    const fotosHtml = fotos.map((f, i) => {
+      const fu = URL.createObjectURL(dataURLtoBlob(f));
+      return '<div style="display:flex;gap:12px;align-items:center;margin:0 0 12px"><img src="' + fu + '" alt="Tu foto" style="width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid #E6E4DC">' +
+        '<a href="' + fu + '" download="mi-foto-' + (i + 1) + '-fersti-magic.jpg" class="btn btn-line" data-foto style="flex:1;min-height:48px;font-size:15px">⬇ Guardar mi foto' + (fotos.length > 1 ? ' ' + (i + 1) : '') + '</a></div>';
+    }).join('');
+    box.innerHTML = '<b style="font-size:16px">Último paso: baja ' + (fotos.length ? 'las imágenes y envíalas' : 'la imagen y envíala') + ' al chat 👇</b>' +
       '<img src="' + url + '" alt="Imagen del pedido" style="width:100%;border-radius:12px;margin:10px 0;border:1px solid #E6E4DC" draggable="true">' +
-      '<a href="' + url + '" download="pedido-fersti-magic.jpg" class="btn btn-line" style="min-height:48px;font-size:15px;width:100%;margin-bottom:12px">⬇ ' + saveTxt + '</a>' +
+      '<a href="' + url + '" download="pedido-fersti-magic.jpg" id="dl-all" class="btn btn-pink" style="min-height:52px;font-size:16px;width:100%;margin-bottom:12px">⬇ ' + saveTxt + '</a>' +
+      (fotos.length ? '<b style="display:block;margin:4px 0 8px">📷 ' + (fotos.length > 1 ? 'Tus fotos originales' : 'Tu foto original') + ' (se baja junto con el pedido; envíanosla también para que salga nítida):</b>' + fotosHtml : '') +
       '<div style="font-size:14px;line-height:1.6">' + steps + '</div>';
-    const dl = box.querySelector('a[download]'); if (dl) dl.addEventListener('click', () => { imgSaved = true; if ($('#pc-warn') && !$('#pc-warn').classList.contains('hidden')) avisoImagen(true); });
+    const dl = $('#dl-all'); if (dl) dl.addEventListener('click', () => {
+      imgSaved = true;
+      // también baja las fotos originales, una tras otra
+      box.querySelectorAll('a[data-foto]').forEach((a, i) => setTimeout(() => a.click(), 700 * (i + 1)));
+      if ($('#pc-warn') && !$('#pc-warn').classList.contains('hidden')) avisoImagen(true);
+    });
     box.classList.remove('hidden');
     $('#pc-open').classList.remove('hidden');
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
