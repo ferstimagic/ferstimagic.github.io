@@ -483,7 +483,7 @@ $('#collection-cards').innerHTML = `
     <div class="body"><h3>Personaliza la taza con tu foto</h3><button class="btn btn-pink" id="open-photo">Subir mi foto</button></div>
   </article>` + COLLECTIONS.map(c => `
   <article class="card" id="${c.id}">
-    <div class="cover" style="background:${c.bg}"><img src="${imgOf(codeOf(c, 0))}" alt="Portada de ${esc(c.name)}" loading="lazy"><span class="count">${c.count} ${c.count === 1 ? 'diseño' : 'diseños'}</span></div>
+    <div class="cover" style="background:${c.bg}"><img src="${imgOf(codeOf(c, 0))}" alt="Portada de ${esc(c.name)}" loading="lazy" onerror="var k=this.closest('.card');if(k)k.remove()"><span class="count">${c.count} ${c.count === 1 ? 'diseño' : 'diseños'}</span></div>
     <div class="body"><h3>${esc(c.name)}</h3><button class="btn btn-dark" data-col="${c.id}">Ver diseños</button></div>
   </article>`).join('');
 $$('[data-col]').forEach(b => b.addEventListener('click', () => openGallery(b.dataset.col, true)));
